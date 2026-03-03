@@ -1,0 +1,577 @@
+{
+  "common": {
+    "bookNow": "Book Now",
+    "viewDetails": "View Details",
+    "perDay": "/day",
+    "available": "Available",
+    "unavailable": "Unavailable",
+    "from": "From",
+    "to": "To",
+    "total": "Total",
+    "submit": "Submit",
+    "cancel": "Cancel",
+    "confirm": "Confirm",
+    "save": "Save",
+    "delete": "Delete",
+    "edit": "Edit",
+    "search": "Search",
+    "filter": "Filter",
+    "reset": "Reset",
+    "loading": "Loading...",
+    "noResults": "No results found",
+    "currency": "MAD",
+    "allRightsReserved": "All Rights Reserved",
+    "success": "Success",
+    "error": "Error",
+    "updating": "Updating...",
+    "continue": "Continue",
+    "back": "Back"
+  },
+  "nav": {
+    "home": "Home",
+    "cars": "Vehicles",
+    "howItWorks": "How It Works",
+    "about": "About",
+    "faq": "FAQ",
+    "contact": "Contact",
+    "reserve": "Reserve",
+    "admin": "Admin"
+  },
+  "hero": {
+    "badge": "Car Rental in Tangier",
+    "title": "Your Trusted",
+    "titleAccent": "Car Rental Agency",
+    "subtitle": "Quality vehicles, transparent prices, and personalized service. We're here to make your trip easier.",
+    "cta": "See Our Vehicles",
+    "ctaSecondary": "Contact Us",
+    "highlight1": "Transparent prices",
+    "highlight2": "Well-maintained cars",
+    "highlight3": "Local agency"
+  },
+  "whatsapp": {
+    "defaultMessage": "Hello, I would like to rent a car."
+  },
+  "services": {
+    "title": "Our Services",
+    "subtitle": "Everything you need for a smooth rental experience",
+    "rental": {
+      "title": "Car Rental",
+      "description": "Wide selection of quality vehicles for all your needs"
+    },
+    "shortLong": {
+      "title": "Short & Long Term",
+      "description": "Daily, weekly, or monthly rental options available"
+    },
+    "delivery": {
+      "title": "Vehicle Delivery",
+      "description": "We bring the car to you anywhere in Tangier"
+    },
+    "airport": {
+      "title": "Airport Pickup",
+      "description": "Meet and greet service at Tangier Ibn Battouta Airport"
+    }
+  },
+  "howItWorks": {
+    "title": "How to Rent",
+    "subtitle": "Renting a car with us is simple",
+    "step1": {
+      "title": "Choose a Vehicle",
+      "description": "Browse our cars and pick the one that suits you"
+    },
+    "step2": {
+      "title": "Contact Us",
+      "description": "Call or WhatsApp us with your dates"
+    },
+    "step3": {
+      "title": "Pick Up & Drive",
+      "description": "We'll have the car ready for you"
+    }
+  },
+  "advantages": {
+    "title": "Why Choose Us",
+    "subtitle": "Experience excellence with every rental",
+    "support": {
+      "title": "24/7 Assistance",
+      "description": "Round-the-clock support for your peace of mind"
+    },
+    "fleet": {
+      "title": "Recent Fleet",
+      "description": "Modern, well-maintained vehicles at your service"
+    },
+    "payment": {
+      "title": "Pay on Delivery",
+      "description": "Flexible payment options for your convenience"
+    },
+    "insurance": {
+      "title": "Insurance Included",
+      "description": "Full coverage for worry-free travels"
+    }
+  },
+  "trust": {
+    "title": "Trusted by Thousands",
+    "subtitle": "Delivering excellence in car rental since 2014",
+    "yearsExperience": "Years Experience",
+    "vehiclesFleet": "Vehicles in Fleet",
+    "happyClients": "Happy Clients",
+    "rating": "Customer Rating"
+  },
+  "benefits": {
+    "badge": "Why Choose This Agency",
+    "title": "Why Choose Us",
+    "subtitle": "A local agency you can trust",
+    "noHiddenFees": {
+      "title": "Transparent Prices",
+      "description": "The price you see is the price you pay. No hidden fees."
+    },
+    "newVehicles": {
+      "title": "Well-Maintained Cars",
+      "description": "Our vehicles are regularly serviced and always clean"
+    },
+    "fastBooking": {
+      "title": "Easy Booking",
+      "description": "Reserve by phone or WhatsApp — we respond quickly"
+    },
+    "localAgency": {
+      "title": "Local in Tangier",
+      "description": "We know the region and we're always nearby if you need us"
+    },
+    "support24": {
+      "title": "Available Support",
+      "description": "Call us anytime — we're here to help"
+    },
+    "flexiblePayment": {
+      "title": "Flexible Payment",
+      "description": "Cash or card, pay when you pick up the vehicle"
+    }
+  },
+  "cta": {
+    "title": "Need a Car?",
+    "subtitle": "Contact us today and we'll take care of the rest",
+    "button": "See Vehicles",
+    "callUs": "Call Us",
+    "noCommitment": "Free cancellation up to 24h before pickup"
+  },
+  "cars": {
+    "title": "Our Fleet",
+    "subtitle": "Choose from our selection of quality vehicles",
+    "filters": {
+      "all": "All",
+      "price": "Price",
+      "transmission": "Transmission",
+      "automatic": "Automatic",
+      "manual": "Manual",
+      "fuel": "Fuel Type",
+      "petrol": "Petrol",
+      "diesel": "Diesel",
+      "hybrid": "Hybrid",
+      "electric": "Electric",
+      "undefined": "N/A",
+      "null": "N/A",
+      "year": "Year",
+      "availability": "Availability"
+    },
+    "specs": {
+      "seats": "Seats",
+      "doors": "Doors",
+      "luggage": "Luggage",
+      "ac": "A/C"
+    }
+  },
+  "booking": {
+    "title": "Book this vehicle",
+    "startDate": "Start Date",
+    "endDate": "End Date",
+    "pickupLocation": "Pick-up Location",
+    "returnLocation": "Return Location",
+    "pricePerDay": "Price per day",
+    "duration": "Duration",
+    "days": "days",
+    "total": "Total",
+    "contactInfo": "Your Information",
+    "name": "Full Name",
+    "email": "Email",
+    "phone": "Phone",
+    "submitting": "Processing...",
+    "success": "Reservation successfully made!",
+    "freeCancellation": "Free cancellation up to 24h before pick-up.",
+    "payOnSite": "No payment required today. Pay on site.",
+    "completeProfileMsg": "Please complete your information for this reservation.",
+    "errors": {
+      "dates": "Please select reservation dates",
+      "contact": "Please fill in your contact information"
+    }
+  },
+  "reservation": {
+    "title": "Complete Your Reservation",
+    "pickupDate": "Pick-up Date",
+    "returnDate": "Return Date",
+    "pickupLocation": "Pick-up Location",
+    "returnLocation": "Return Location",
+    "personalInfo": "Personal Information",
+    "fullName": "Full Name",
+    "email": "Email Address",
+    "phone": "Phone Number",
+    "idNumber": "ID/Passport Number",
+    "totalPrice": "Total Price",
+    "days": "days",
+    "confirmReservation": "Confirm Reservation",
+    "status": {
+      "pending": "Pending",
+      "confirmed": "Confirmed",
+      "refused": "Refused",
+      "completed": "Completed",
+      "active": "Active",
+      "cancelled": "Cancelled"
+    },
+    "success": "Reservation submitted successfully!",
+    "successMessage": "We will contact you shortly to confirm your booking."
+  },
+  "about": {
+    "title": "About Us",
+    "subtitle": "Your Trusted Partner in Tangier",
+    "description": "With years of experience in the car rental industry in Tangier, we pride ourselves on delivering exceptional service and quality vehicles to our customers.",
+    "mission": {
+      "title": "Our Mission",
+      "description": "To provide reliable, affordable, and premium car rental services that exceed customer expectations."
+    },
+    "vision": {
+      "title": "Our Vision",
+      "description": "To become the leading car rental service in Morocco, known for our commitment to excellence."
+    },
+    "values": {
+      "title": "Our Values",
+      "quality": "Quality",
+      "trust": "Trust",
+      "customer": "Customer First",
+      "innovation": "Innovation"
+    }
+  },
+  "faq": {
+    "title": "Frequently Asked Questions",
+    "subtitle": "Find answers to common questions",
+    "questions": {
+      "age": {
+        "question": "What is the minimum age requirement?",
+        "answer": "The minimum age to rent a car is 21 years. Drivers must have held a valid license for at least 2 years."
+      },
+      "documents": {
+        "question": "What documents do I need?",
+        "answer": "You need a valid driver's license, national ID or passport, and a credit card for the security deposit."
+      },
+      "cancellation": {
+        "question": "What is the cancellation policy?",
+        "answer": "Free cancellation up to 24 hours before pick-up. Cancellations within 24 hours may incur a fee."
+      },
+      "mileage": {
+        "question": "Is there a mileage limit?",
+        "answer": "Our standard rentals include 250km per day. Additional kilometers are charged at a nominal rate."
+      },
+      "payment": {
+        "question": "What payment methods are accepted?",
+        "answer": "We accept cash on delivery, credit cards, and bank transfers. A deposit is required at pick-up."
+      },
+      "insurance": {
+        "question": "Is insurance included?",
+        "answer": "Yes, basic insurance is included in all rentals. Additional coverage options are available."
+      }
+    }
+  },
+  "contact": {
+    "title": "Contact Us",
+    "subtitle": "We're here to help",
+    "getInTouch": "Get in Touch",
+    "address": "Address",
+    "phone": "Phone",
+    "email": "Email",
+    "country": "Morocco",
+    "workingHours": "Working Hours",
+    "everyday": "Every day",
+    "sendMessage": "Send Message",
+    "name": "Your Name",
+    "message": "Your Message",
+    "whatsapp": "Chat on WhatsApp"
+  },
+  "footer": {
+    "description": "Premium car rental services in Tangier, Morocco. Quality vehicles, exceptional service.",
+    "quickLinks": "Quick Links",
+    "followUs": "Follow Us",
+    "newsletter": "Newsletter",
+    "newsletterText": "Subscribe for updates and special offers",
+    "subscribe": "Subscribe",
+    "enterEmail": "Enter your email"
+  },
+  "admin": {
+    "login": {
+      "title": "Admin Login",
+      "subtitle": "Access your dashboard",
+      "email": "Email",
+      "password": "Password",
+      "signIn": "Sign In",
+      "forgotPassword": "Forgot password?"
+    },
+    "dashboard": {
+      "title": "Dashboard",
+      "welcome": "Welcome back",
+      "totalCars": "Total Cars",
+      "availableCars": "Available Cars",
+      "totalReservations": "Reservations",
+      "revenue": "Revenue",
+      "recentReservations": "Recent Reservations",
+      "viewAll": "View All"
+    },
+    "notifications": {
+      "title": "Notifications",
+      "empty": "No notifications yet",
+      "newReservation": "New Reservation",
+      "markAllRead": "Mark all as read",
+      "viewAll": "View all reservations"
+    },
+    "cars": {
+      "title": "Car Management",
+      "addCar": "Add Car",
+      "editCar": "Edit Car",
+      "deleteCar": "Delete Car",
+      "carName": "Car Name",
+      "brand": "Brand",
+      "model": "Model",
+      "year": "Year",
+      "pricePerDay": "Price per Day",
+      "transmission": "Transmission",
+      "fuelType": "Fuel Type",
+      "seats": "Seats",
+      "availability": "Availability",
+      "image": "Image",
+      "uploadImage": "Upload Image"
+    },
+    "reservations": {
+      "title": "Reservations",
+      "customer": "Customer",
+      "car": "Car",
+      "dates": "Dates",
+      "status": "Status",
+      "actions": "Actions",
+      "approve": "Approve",
+      "reject": "Reject"
+    },
+    "documents": {
+      "title": "Document Management",
+      "total": "total documents",
+      "add": "Add Document",
+      "edit": "Edit Document",
+      "car": "Car",
+      "selectCar": "Select a car",
+      "noCar": "No car (general)",
+      "type": "Document Type",
+      "name": "Document Name",
+      "namePlaceholder": "E.g.: Insurance Policy 2024",
+      "file": "File",
+      "expiryDate": "Expiry Date",
+      "notes": "Notes",
+      "notesPlaceholder": "Optional notes...",
+      "filterType": "Filter by type",
+      "filterStatus": "Filter by status",
+      "expired": "Expired Documents",
+      "expiredDesc": "These documents require immediate renewal",
+      "expiringSoon": "Expiring Soon",
+      "expiringDesc": "These documents expire within 30 days",
+      "daysLeft": "{{days}} days left",
+      "daysExpired": "Expired {{days}} days ago",
+      "deleteTitle": "Delete Document",
+      "deleteDesc": "This action cannot be undone. The document will be permanently deleted.",
+      "types": {
+        "insurance": "Insurance",
+        "registration": "Registration",
+        "inspection": "Technical Inspection",
+        "contract": "Contract",
+        "invoice": "Invoice",
+        "other": "Other"
+      },
+      "status": {
+        "valid": "Valid",
+        "expiring": "Expiring Soon",
+        "expired": "Expired"
+      },
+      "uploaded": "Uploaded",
+      "noExpiry": "No expiry",
+      "validDocuments": "Valid Documents",
+      "statusWillBe": "Status will be",
+      "noDocuments": "No documents found",
+      "createSuccess": "Document created successfully",
+      "updateSuccess": "Document updated successfully",
+      "deleteSuccess": "Document deleted successfully",
+      "saveFailed": "Failed to save document",
+      "deleteFailed": "Failed to delete document",
+      "errors": {
+        "nameRequired": "Document name is required",
+        "fileRequired": "Please upload a file"
+      }
+    },
+    "maintenance": {
+      "title": "Maintenance Management",
+      "total": "total records",
+      "add": "Add Maintenance",
+      "edit": "Edit Maintenance",
+      "car": "Car",
+      "selectCar": "Select a car",
+      "type": "Maintenance Type",
+      "description": "Description",
+      "cost": "Cost",
+      "mileage": "Mileage",
+      "scheduledDate": "Scheduled Date",
+      "vendor": "Service Provider",
+      "vendorPlaceholder": "Garage or service provider name",
+      "notes": "Notes",
+      "filterStatus": "Filter by status",
+      "scheduled": "Scheduled",
+      "inProgress": "In Progress",
+      "totalCost": "Total Cost",
+      "completedOn": "Completed on",
+      "markComplete": "Mark as completed",
+      "deleteTitle": "Delete Record",
+      "deleteDesc": "This action cannot be undone. The record will be permanently deleted.",
+      "types": {
+        "oil_change": "Oil Change",
+        "tire_rotation": "Tire Rotation",
+        "brake_service": "Brake Service",
+        "general_service": "General Service",
+        "repair": "Repair",
+        "inspection": "Inspection",
+        "other": "Other"
+      },
+      "status": {
+        "scheduled": "Scheduled",
+        "in_progress": "In Progress",
+        "completed": "Completed",
+        "cancelled": "Cancelled"
+      },
+      "completed": "Completed",
+      "noRecords": "No maintenance records found",
+      "createSuccess": "Maintenance record created successfully",
+      "updateSuccess": "Maintenance record updated successfully",
+      "deleteSuccess": "Maintenance record deleted successfully",
+      "statusUpdated": "Status updated successfully",
+      "statusUpdateFailed": "Failed to update status",
+      "saveFailed": "Failed to save record",
+      "deleteFailed": "Failed to delete record",
+      "errors": {
+        "carRequired": "Please select a car",
+        "descriptionRequired": "Description is required",
+        "costInvalid": "Cost must be positive",
+        "dateRequired": "Scheduled date is required"
+      }
+    },
+    "payments": {
+      "title": "Payment Management",
+      "total": "total payments",
+      "edit": "Edit Payment",
+      "amount": "Amount",
+      "method": "Method",
+      "date": "Date",
+      "reference": "Reference",
+      "referencePlaceholder": "Transaction number",
+      "notes": "Notes",
+      "filterStatus": "Filter by status",
+      "filterMethod": "Filter by method",
+      "today": "Today",
+      "thisWeek": "This Week",
+      "thisMonth": "This Month",
+      "pending": "Pending",
+      "markPaid": "Mark as paid",
+      "deleteTitle": "Delete Payment",
+      "deleteDesc": "This action cannot be undone. The payment will be permanently deleted.",
+      "methods": {
+        "cash": "Cash",
+        "card": "Credit Card",
+        "transfer": "Bank Transfer",
+        "not_set": "Not Set"
+      },
+      "status": {
+        "pending": "Pending",
+        "paid": "Paid",
+        "partial": "Partial",
+        "refunded": "Refunded"
+      },
+      "noPayments": "No payments found",
+      "updateSuccess": "Payment updated successfully",
+      "deleteSuccess": "Payment deleted successfully",
+      "statusUpdated": "Payment status updated",
+      "statusUpdateFailed": "Failed to update status",
+      "methodUpdated": "Payment method updated",
+      "methodUpdateFailed": "Failed to update method",
+      "saveFailed": "Failed to save payment",
+      "deleteFailed": "Failed to delete payment",
+      "errors": {
+        "amountRequired": "Amount must be greater than 0"
+      }
+    },
+    "contracts": {
+      "title": "Contracts",
+      "pageDesc": "Generate and manage rental contracts for your reservations",
+      "newContract": "New Contract",
+      "totalContracts": "Total Contracts",
+      "signedContracts": "Signed",
+      "needContracts": "Need Contracts",
+      "noContracts": "No contracts yet",
+      "noContractsDesc": "Create your first contract by selecting a confirmed reservation below.",
+      "createFirst": "Create First Contract",
+      "view": "View",
+      "createdOn": "Created on",
+      "wizardTitle": "Create New Contract",
+      "stepReservation": "Reservation",
+      "stepReview": "Review",
+      "stepGenerate": "Generate",
+      "step1Desc": "Select the reservation you want to create a contract for.",
+      "step2Desc": "Review the auto-filled information and adjust if needed.",
+      "client": "Client",
+      "vehicle": "Vehicle",
+      "period": "Period",
+      "language": "Contract Language",
+      "notes": "Additional Notes",
+      "notesPlaceholder": "Any special terms or notes for this contract...",
+      "readyToGenerate": "Ready to Generate",
+      "generateDesc": "Your contract will be created with all the information above. You can print or share it immediately.",
+      "generateNow": "Generate Contract",
+      "generated": "Contract Created!",
+      "generatedDesc": "Contract {{number}} is ready",
+      "deleted": "Contract Deleted",
+      "deletedDesc": "The contract has been removed",
+      "deleteTitle": "Delete Contract?",
+      "deleteDesc": "This cannot be undone. The contract will be permanently deleted.",
+      "preview": "Contract Preview",
+      "print": "Print",
+      "signed": "Signed",
+      "error": "Something went wrong",
+      "start_date": "Start Date",
+      "end_date": "End Date",
+      "total_price": "Total Price",
+      "contract_draft_status": "Draft",
+      "errors": {
+        "start_date_required": "Start date is required",
+        "end_date_required": "End date is required",
+        "end_before_start": "End date must be after start date",
+        "total_price_invalid": "Total price is invalid"
+      }
+    },
+    "settings": {
+      "title": "Settings",
+      "branding": "Branding",
+      "logo": "Logo",
+      "primaryColor": "Primary Color",
+      "secondaryColor": "Secondary Color",
+      "contactInfo": "Contact Information",
+      "socialLinks": "Social Links"
+    },
+    "nav": {
+      "dashboard": "Dashboard",
+      "cars": "Cars",
+      "reservations": "Reservations",
+      "documents": "Documents",
+      "maintenance": "Maintenance",
+      "contracts": "Contracts",
+      "payments": "Payments",
+      "settings": "Settings",
+      "logout": "Logout"
+    },
+    "apiNotice": "Ready for Laravel backend integration"
+  }
+}

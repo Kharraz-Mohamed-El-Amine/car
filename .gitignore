@@ -1,0 +1,32 @@
+# Dependencies
+node_modules/
+vendor/
+
+# Environment
+.env
+.env.backup
+.env.production
+
+# Laravel Storage & Logs
+backend/storage/*.key
+backend/storage/framework/cache/data/*
+backend/storage/framework/sessions/*
+backend/storage/framework/views/*.php
+backend/storage/logs/*.log
+backend/storage/debugbar/*.json
+
+# Keep public storage structure but ignore files
+backend/storage/app/public/*
+!backend/storage/app/public/.gitkeep
+
+# Frontend build
+frontend/dist/
+frontend/.env.local
+frontend/.env.*.local
+
+# IDE & OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.swp

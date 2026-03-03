@@ -1,0 +1,329 @@
+/* Google Fonts - must be first (CSS @import rule) */
+@import url('https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Premium Car Rental - Modern SaaS Theme */
+@layer base {
+  :root {
+    /* Premium Color System - 3 Colors Only */
+    --primary-h: 217;
+    --primary-s: 91%;
+    --primary-l: 60%;
+    
+    /* Primary: Professional Blue #2563EB */
+    --primary: var(--primary-h) var(--primary-s) var(--primary-l);
+    --primary-light: 217 91% 70%;
+    --primary-dark: 217 91% 50%;
+    --primary-muted: 217 30% 50%;
+    
+    /* Dark: Near-black Slate #0F172A */
+    --dark-900: 222 47% 11%;
+    --dark-800: 222 47% 14%;
+    --dark-700: 222 47% 17%;
+    --dark-600: 222 40% 20%;
+    --dark-500: 222 35% 25%;
+    --dark-400: 222 30% 32%;
+    
+    /* Neutral: Soft Gray #94A3B8 */
+    --neutral: 215 16% 65%;
+    --neutral-light: 215 16% 75%;
+    --neutral-dark: 215 16% 50%;
+    
+    /* Semantic tokens */
+    --background: 222 47% 11%;
+    --foreground: 210 40% 96%;
+    
+    --card: 222 47% 14%;
+    --card-foreground: 210 40% 96%;
+    
+    --popover: 222 47% 14%;
+    --popover-foreground: 210 40% 96%;
+    
+    --primary-foreground: 210 40% 98%;
+    
+    --secondary: 222 40% 20%;
+    --secondary-foreground: 210 40% 90%;
+    
+    --muted: 222 40% 20%;
+    --muted-foreground: 215 16% 60%;
+    
+    --accent: var(--primary-h) var(--primary-s) var(--primary-l);
+    --accent-foreground: 210 40% 98%;
+    
+    /* Status colors - using primary tints only */
+    --destructive: 217 70% 45%;
+    --destructive-foreground: 210 40% 98%;
+    
+    --success: 217 60% 55%;
+    --success-foreground: 210 40% 98%;
+    
+    --warning: 217 50% 60%;
+    --warning-foreground: 222 47% 11%;
+    
+    --border: 222 30% 22%;
+    --input: 222 30% 22%;
+    --ring: var(--primary-h) var(--primary-s) var(--primary-l);
+    
+    --radius: 0.75rem;
+    
+    /* Gradients - Primary based */
+    --gradient-primary: linear-gradient(135deg, hsl(217 91% 60%), hsl(217 91% 70%));
+    --gradient-dark: linear-gradient(180deg, hsl(222 47% 14%), hsl(222 47% 11%));
+    --gradient-card: linear-gradient(145deg, hsl(222 47% 17%), hsl(222 47% 14%));
+    --gradient-hero: linear-gradient(135deg, hsl(222 47% 11%) 0%, hsl(222 47% 15%) 50%, hsl(222 47% 11%) 100%);
+    
+    /* Shadows */
+    --shadow-primary: 0 4px 30px -5px hsl(217 91% 60% / 0.25);
+    --shadow-card: 0 10px 40px -10px hsl(222 47% 5% / 0.5);
+    --shadow-elevated: 0 25px 50px -12px hsl(222 47% 5% / 0.6);
+    
+    /* Typography - Modern SaaS */
+    --font-heading: 'Sora', sans-serif;
+    --font-body: 'Inter', sans-serif;
+    --font-arabic: 'IBM Plex Sans Arabic', sans-serif;
+    
+    /* Sidebar */
+    --sidebar-background: 222 47% 14%;
+    --sidebar-foreground: 210 40% 90%;
+    --sidebar-primary: var(--primary-h) var(--primary-s) var(--primary-l);
+    --sidebar-primary-foreground: 210 40% 98%;
+    --sidebar-accent: 222 40% 20%;
+    --sidebar-accent-foreground: 210 40% 95%;
+    --sidebar-border: 222 30% 22%;
+    --sidebar-ring: var(--primary-h) var(--primary-s) var(--primary-l);
+  }
+  
+  .light {
+    --background: 210 40% 98%;
+    --foreground: 222 47% 11%;
+    --card: 0 0% 100%;
+    --card-foreground: 222 47% 11%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 210 40% 94%;
+    --secondary-foreground: 222 47% 15%;
+    --muted: 210 40% 94%;
+    --muted-foreground: 215 16% 45%;
+    --border: 215 16% 88%;
+    --input: 215 16% 88%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  
+  html {
+    scroll-behavior: smooth;
+  }
+  
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: var(--font-body);
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-heading);
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    line-height: 1.2;
+  }
+  
+  /* RTL Support with Arabic font */
+  [dir="rtl"] {
+    text-align: right;
+    font-family: var(--font-arabic);
+  }
+  
+  [dir="rtl"] h1,
+  [dir="rtl"] h2,
+  [dir="rtl"] h3,
+  [dir="rtl"] h4,
+  [dir="rtl"] h5,
+  [dir="rtl"] h6 {
+    font-family: var(--font-arabic);
+    font-weight: 700;
+    letter-spacing: 0;
+  }
+  
+  [dir="rtl"] .rtl-flip {
+    transform: scaleX(-1);
+  }
+}
+
+@layer components {
+  /* Primary text gradient */
+  .text-primary-gradient {
+    background: var(--gradient-primary);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  
+  /* Glass morphism card */
+  .glass-card {
+    background: hsl(var(--card) / 0.8);
+    backdrop-filter: blur(10px);
+    border: 1px solid hsl(var(--border) / 0.5);
+  }
+  
+  /* Premium card hover effect */
+  .premium-card {
+    @apply transition-all duration-500 ease-out;
+    background: linear-gradient(145deg, hsl(var(--dark-700)), hsl(var(--dark-800)));
+    box-shadow: var(--shadow-card);
+  }
+  
+  .premium-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-elevated);
+    border-color: hsl(var(--primary) / 0.3);
+  }
+  
+  /* Primary button glow */
+  .btn-primary-glow {
+    box-shadow: var(--shadow-primary);
+    @apply transition-all duration-300;
+  }
+  
+  .btn-primary-glow:hover {
+    box-shadow: 0 6px 40px -5px hsl(var(--primary) / 0.4);
+    transform: translateY(-2px);
+  }
+  
+  /* Animated underline */
+  .animated-underline {
+    position: relative;
+  }
+  
+  .animated-underline::after {
+    content: '';
+    position: absolute;
+    bottom: -2px;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: var(--gradient-primary);
+    transition: width 0.3s ease;
+  }
+  
+  .animated-underline:hover::after {
+    width: 100%;
+  }
+  
+  /* Status badges - all using primary color tints */
+  .badge-available {
+    @apply bg-primary/20 text-primary border border-primary/30;
+  }
+  
+  .badge-unavailable {
+    @apply bg-muted text-muted-foreground border border-border;
+  }
+  
+  .badge-pending {
+    @apply bg-primary/10 text-primary border border-primary/20;
+  }
+  
+  .badge-confirmed {
+    @apply bg-primary/20 text-primary border border-primary/30;
+  }
+  
+  /* Floating WhatsApp button */
+  .whatsapp-float {
+    @apply fixed bottom-6 right-6 z-50 bg-primary text-primary-foreground p-4 rounded-full shadow-lg;
+    animation: pulse-btn 2s infinite;
+  }
+  
+  [dir="rtl"] .whatsapp-float {
+    @apply right-auto left-6;
+  }
+  
+  @keyframes pulse-btn {
+    0%, 100% {
+      box-shadow: 0 0 0 0 hsl(var(--primary) / 0.4);
+    }
+    50% {
+      box-shadow: 0 0 0 15px hsl(var(--primary) / 0);
+    }
+  }
+  
+  /* Hero section pattern overlay */
+  .hero-pattern {
+    background-image: 
+      radial-gradient(circle at 25% 25%, hsl(var(--primary) / 0.03) 0%, transparent 50%),
+      radial-gradient(circle at 75% 75%, hsl(var(--primary) / 0.05) 0%, transparent 50%);
+  }
+  
+  /* Car card image zoom */
+  .car-image-container {
+    @apply overflow-hidden;
+  }
+  
+  .car-image-container img {
+    @apply transition-transform duration-700 ease-out;
+  }
+  
+  .car-image-container:hover img {
+    transform: scale(1.08);
+  }
+}
+
+@layer utilities {
+  /* Animation delays */
+  .animate-delay-100 { animation-delay: 100ms; }
+  .animate-delay-200 { animation-delay: 200ms; }
+  .animate-delay-300 { animation-delay: 300ms; }
+  .animate-delay-400 { animation-delay: 400ms; }
+  .animate-delay-500 { animation-delay: 500ms; }
+  
+  /* Fade in animation */
+  .animate-fade-in {
+    animation: fadeIn 0.6s ease-out forwards;
+  }
+  
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  
+  /* Slide in from left */
+  .animate-slide-left {
+    animation: slideLeft 0.6s ease-out forwards;
+  }
+  
+  @keyframes slideLeft {
+    from {
+      opacity: 0;
+      transform: translateX(-30px);
+    }
+    to {
+      opacity: 1;
+      transform: translateX(0);
+    }
+  }
+  
+  /* Slide in from right (for RTL) */
+  .animate-slide-right {
+    animation: slideRight 0.6s ease-out forwards;
+  }
+  
+  @keyframes slideRight {
+    from {
+      opacity: 0;
+      transform: translateX(30px);
+    }
+    to {
+      opacity: 1;
+      transform: translateX(0);
+    }
+  }
+}

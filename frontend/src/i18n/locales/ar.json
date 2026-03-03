@@ -1,0 +1,577 @@
+{
+  "common": {
+    "bookNow": "احجز الآن",
+    "viewDetails": "عرض التفاصيل",
+    "perDay": "/يوم",
+    "available": "متاح",
+    "unavailable": "غير متاح",
+    "from": "من",
+    "to": "إلى",
+    "total": "المجموع",
+    "submit": "إرسال",
+    "cancel": "إلغاء",
+    "confirm": "تأكيد",
+    "save": "حفظ",
+    "delete": "حذف",
+    "edit": "تعديل",
+    "search": "بحث",
+    "filter": "تصفية",
+    "reset": "إعادة ضبط",
+    "loading": "جاري التحميل...",
+    "noResults": "لا توجد نتائج",
+    "currency": "درهم",
+    "allRightsReserved": "جميع الحقوق محفوظة",
+    "success": "نجاح",
+    "error": "خطأ",
+    "updating": "جاري التحديث...",
+    "continue": "متابعة",
+    "back": "رجوع"
+  },
+  "nav": {
+    "home": "الرئيسية",
+    "cars": "السيارات",
+    "howItWorks": "كيف يعمل",
+    "about": "من نحن",
+    "faq": "الأسئلة الشائعة",
+    "contact": "اتصل بنا",
+    "reserve": "احجز",
+    "admin": "الإدارة"
+  },
+  "hero": {
+    "badge": "تأجير سيارات في طنجة",
+    "title": "وكالتك الموثوقة",
+    "titleAccent": "لتأجير السيارات",
+    "subtitle": "سيارات عالية الجودة، أسعار شفافة، وخدمة شخصية. نحن هنا لتسهيل رحلتك.",
+    "cta": "شاهد سياراتنا",
+    "ctaSecondary": "تواصل معنا",
+    "highlight1": "أسعار شفافة",
+    "highlight2": "سيارات مُصانة",
+    "highlight3": "وكالة محلية"
+  },
+  "whatsapp": {
+    "defaultMessage": "مرحباً، أرغب في استئجار سيارة."
+  },
+  "services": {
+    "title": "خدماتنا",
+    "subtitle": "كل ما تحتاجه لتجربة تأجير سلسة",
+    "rental": {
+      "title": "تأجير السيارات",
+      "description": "مجموعة واسعة من السيارات عالية الجودة لجميع احتياجاتك"
+    },
+    "shortLong": {
+      "title": "قصير وطويل المدى",
+      "description": "خيارات تأجير يومية، أسبوعية أو شهرية"
+    },
+    "delivery": {
+      "title": "توصيل السيارة",
+      "description": "نوصل السيارة إليك في أي مكان في طنجة"
+    },
+    "airport": {
+      "title": "استقبال المطار",
+      "description": "خدمة استقبال في مطار طنجة ابن بطوطة"
+    }
+  },
+  "howItWorks": {
+    "title": "كيف تستأجر",
+    "subtitle": "استئجار سيارة معنا أمر بسيط",
+    "step1": {
+      "title": "اختر سيارة",
+      "description": "تصفح سياراتنا واختر ما يناسبك"
+    },
+    "step2": {
+      "title": "تواصل معنا",
+      "description": "اتصل بنا أو راسلنا على واتساب مع التواريخ"
+    },
+    "step3": {
+      "title": "استلم وانطلق",
+      "description": "سنجهز السيارة لك"
+    }
+  },
+  "advantages": {
+    "title": "لماذا تختارنا",
+    "subtitle": "اكتشف التميز في كل تأجير",
+    "support": {
+      "title": "دعم على مدار الساعة",
+      "description": "دعم متواصل لراحة بالك"
+    },
+    "fleet": {
+      "title": "أسطول حديث",
+      "description": "سيارات حديثة ومُصانة جيداً في خدمتك"
+    },
+    "payment": {
+      "title": "الدفع عند الاستلام",
+      "description": "خيارات دفع مرنة لراحتك"
+    },
+    "insurance": {
+      "title": "التأمين شامل",
+      "description": "تغطية كاملة لرحلات خالية من القلق"
+    }
+  },
+  "trust": {
+    "title": "موثوق من الآلاف",
+    "subtitle": "نقدم التميز في تأجير السيارات منذ 2014",
+    "yearsExperience": "سنة خبرة",
+    "vehiclesFleet": "سيارة في الأسطول",
+    "happyClients": "عميل سعيد",
+    "rating": "تقييم العملاء"
+  },
+  "benefits": {
+    "badge": "لماذا هذه الوكالة",
+    "title": "لماذا تختارنا",
+    "subtitle": "وكالة محلية يمكنك الوثوق بها",
+    "noHiddenFees": {
+      "title": "أسعار شفافة",
+      "description": "السعر الذي تراه هو السعر الذي تدفعه. بدون رسوم مخفية."
+    },
+    "newVehicles": {
+      "title": "سيارات مُصانة جيداً",
+      "description": "سياراتنا تخضع لصيانة دورية ودائماً نظيفة"
+    },
+    "fastBooking": {
+      "title": "حجز سهل",
+      "description": "احجز عبر الهاتف أو واتساب — نرد بسرعة"
+    },
+    "localAgency": {
+      "title": "وكالة محلية في طنجة",
+      "description": "نعرف المنطقة ونحن دائماً قريبون إذا احتجت إلينا"
+    },
+    "support24": {
+      "title": "دعم متاح",
+      "description": "اتصل بنا في أي وقت — نحن هنا للمساعدة"
+    },
+    "flexiblePayment": {
+      "title": "دفع مرن",
+      "description": "نقداً أو بالبطاقة، ادفع عند استلام السيارة"
+    }
+  },
+  "cta": {
+    "title": "تحتاج سيارة؟",
+    "subtitle": "تواصل معنا اليوم ونحن نتكفل بالباقي",
+    "button": "شاهد السيارات",
+    "callUs": "اتصل بنا",
+    "noCommitment": "إلغاء مجاني حتى 24 ساعة قبل الاستلام"
+  },
+  "cars": {
+    "title": "أسطولنا",
+    "subtitle": "اختر من مجموعتنا المميزة من السيارات",
+    "filters": {
+      "all": "الكل",
+      "price": "السعر",
+      "transmission": "ناقل الحركة",
+      "automatic": "أوتوماتيك",
+      "manual": "يدوي",
+      "fuel": "نوع الوقود",
+      "petrol": "بنزين",
+      "diesel": "ديزل",
+      "hybrid": "هجين",
+      "electric": "كهربائي",
+      "undefined": "غير محدد",
+      "null": "غير محدد",
+      "year": "السنة",
+      "availability": "التوفر"
+    },
+    "specs": {
+      "seats": "مقاعد",
+      "doors": "أبواب",
+      "luggage": "حقائب",
+      "ac": "تكييف"
+    }
+  },
+  "booking": {
+    "title": "احجز هذه السيارة",
+    "startDate": "تاريخ البدء",
+    "endDate": "تاريخ الانتهاء",
+    "pickupLocation": "مكان الاستلام",
+    "returnLocation": "مكان الإرجاع",
+    "pricePerDay": "السعر لليوم",
+    "duration": "المدة",
+    "days": "أيام",
+    "total": "المجموع",
+    "contactInfo": "معلوماتك",
+    "name": "الاسم الكامل",
+    "email": "البريد الإلكتروني",
+    "phone": "رقم الهاتف",
+    "submitting": "جاري المعالجة...",
+    "success": "تمت عملية الحجز بنجاح!",
+    "freeCancellation": "إلغاء مجاني حتى 24 ساعة قبل الاستلام.",
+    "payOnSite": "لا يتطلب الدفع اليوم. الدفع عند الاستلام.",
+    "completeProfileMsg": "يرجى استكمال معلوماتك لهذا الحجز.",
+    "errors": {
+      "dates": "يرجى تحديد تواريخ الحجز",
+      "contact": "يرجى ملء معلومات الاتصال الخاصة بك"
+    }
+  },
+  "reservation": {
+    "title": "أكمل حجزك",
+    "pickupDate": "تاريخ الاستلام",
+    "returnDate": "تاريخ الإرجاع",
+    "pickupLocation": "مكان الاستلام",
+    "returnLocation": "مكان الإرجاع",
+    "personalInfo": "المعلومات الشخصية",
+    "fullName": "الاسم الكامل",
+    "email": "البريد الإلكتروني",
+    "phone": "رقم الهاتف",
+    "idNumber": "رقم البطاقة/جواز السفر",
+    "totalPrice": "السعر الإجمالي",
+    "days": "أيام",
+    "confirmReservation": "تأكيد الحجز",
+    "status": {
+      "pending": "قيد الانتظار",
+      "confirmed": "مؤكد",
+      "refused": "مرفوض",
+      "completed": "مكتمل",
+      "active": "نشط",
+      "cancelled": "ملغي"
+    },
+    "success": "تم إرسال الحجز بنجاح!",
+    "successMessage": "سنتواصل معك قريباً لتأكيد حجزك."
+  },
+  "about": {
+    "title": "من نحن",
+    "subtitle": "شريكك الموثوق في طنجة",
+    "description": "مع سنوات من الخبرة في صناعة تأجير السيارات في طنجة، نفخر بتقديم خدمة استثنائية وسيارات عالية الجودة لعملائنا.",
+    "mission": {
+      "title": "مهمتنا",
+      "description": "تقديم خدمات تأجير سيارات موثوقة وبأسعار معقولة تفوق توقعات العملاء."
+    },
+    "vision": {
+      "title": "رؤيتنا",
+      "description": "أن نصبح الرائدين في تأجير السيارات في المغرب، المعروفين بالتزامنا بالتميز."
+    },
+    "values": {
+      "title": "قيمنا",
+      "quality": "الجودة",
+      "trust": "الثقة",
+      "customer": "العميل أولاً",
+      "innovation": "الابتكار"
+    }
+  },
+  "faq": {
+    "title": "الأسئلة الشائعة",
+    "subtitle": "اعثر على إجابات لأسئلتك",
+    "questions": {
+      "age": {
+        "question": "ما هو الحد الأدنى للعمر المطلوب؟",
+        "answer": "الحد الأدنى لاستئجار سيارة هو 21 سنة. يجب أن يكون لدى السائقين رخصة صالحة لمدة سنتين على الأقل."
+      },
+      "documents": {
+        "question": "ما هي الوثائق المطلوبة؟",
+        "answer": "تحتاج إلى رخصة قيادة صالحة، بطاقة هوية أو جواز سفر، وبطاقة ائتمان للضمان."
+      },
+      "cancellation": {
+        "question": "ما هي سياسة الإلغاء؟",
+        "answer": "إلغاء مجاني حتى 24 ساعة قبل الاستلام. قد تترتب رسوم على الإلغاء في آخر 24 ساعة."
+      },
+      "mileage": {
+        "question": "هل هناك حد للكيلومترات؟",
+        "answer": "تتضمن الإيجارات القياسية 250 كم يومياً. الكيلومترات الإضافية تُحتسب بسعر رمزي."
+      },
+      "payment": {
+        "question": "ما هي طرق الدفع المقبولة؟",
+        "answer": "نقبل الدفع عند الاستلام، بطاقات الائتمان والتحويلات البنكية. مطلوب ضمان عند الاستلام."
+      },
+      "insurance": {
+        "question": "هل التأمين شامل؟",
+        "answer": "نعم، التأمين الأساسي مشمول في جميع الإيجارات. تتوفر خيارات تغطية إضافية."
+      }
+    }
+  },
+  "contact": {
+    "title": "اتصل بنا",
+    "subtitle": "نحن هنا لمساعدتك",
+    "getInTouch": "تواصل معنا",
+    "address": "العنوان",
+    "phone": "الهاتف",
+    "email": "البريد الإلكتروني",
+    "country": "المغرب",
+    "workingHours": "ساعات العمل",
+    "everyday": "كل يوم",
+    "sendMessage": "إرسال رسالة",
+    "name": "اسمك",
+    "message": "رسالتك",
+    "whatsapp": "تواصل عبر واتساب"
+  },
+  "footer": {
+    "description": "خدمات تأجير سيارات فاخرة في طنجة، المغرب. سيارات عالية الجودة وخدمة استثنائية.",
+    "quickLinks": "روابط سريعة",
+    "followUs": "تابعنا",
+    "newsletter": "النشرة الإخبارية",
+    "newsletterText": "اشترك للحصول على التحديثات والعروض الخاصة",
+    "subscribe": "اشترك",
+    "enterEmail": "أدخل بريدك الإلكتروني"
+  },
+  "admin": {
+    "login": {
+      "title": "تسجيل دخول المسؤول",
+      "subtitle": "الوصول إلى لوحة التحكم",
+      "email": "البريد الإلكتروني",
+      "password": "كلمة المرور",
+      "signIn": "تسجيل الدخول",
+      "forgotPassword": "نسيت كلمة المرور؟"
+    },
+    "dashboard": {
+      "title": "لوحة التحكم",
+      "welcome": "مرحباً بعودتك",
+      "totalCars": "إجمالي السيارات",
+      "availableCars": "السيارات المتاحة",
+      "totalReservations": "الحجوزات",
+      "revenue": "الإيرادات",
+      "recentReservations": "الحجوزات الأخيرة",
+      "viewAll": "عرض الكل"
+    },
+    "notifications": {
+      "title": "الإشعارات",
+      "empty": "لا توجد إشعارات",
+      "newReservation": "حجز جديد",
+      "markAllRead": "تعليم الكل كمقروء",
+      "viewAll": "عرض جميع الحجوزات"
+    },
+    "cars": {
+      "title": "إدارة السيارات",
+      "addCar": "إضافة سيارة",
+      "editCar": "تعديل السيارة",
+      "deleteCar": "حذف السيارة",
+      "carName": "اسم السيارة",
+      "brand": "العلامة التجارية",
+      "model": "الموديل",
+      "year": "السنة",
+      "pricePerDay": "السعر اليومي",
+      "transmission": "ناقل الحركة",
+      "fuelType": "نوع الوقود",
+      "seats": "المقاعد",
+      "availability": "التوفر",
+      "image": "الصورة",
+      "uploadImage": "رفع صورة"
+    },
+    "reservations": {
+      "title": "الحجوزات",
+      "customer": "العميل",
+      "car": "السيارة",
+      "dates": "التواريخ",
+      "status": "الحالة",
+      "actions": "الإجراءات",
+      "approve": "موافقة",
+      "reject": "رفض"
+    },
+    "documents": {
+      "title": "إدارة الوثائق",
+      "total": "إجمالي الوثائق",
+      "add": "إضافة وثيقة",
+      "edit": "تعديل الوثيقة",
+      "car": "السيارة",
+      "selectCar": "اختر سيارة",
+      "noCar": "بدون سيارة (عام)",
+      "type": "نوع الوثيقة",
+      "name": "اسم الوثيقة",
+      "namePlaceholder": "مثال: وثيقة التأمين 2024",
+      "file": "الملف",
+      "expiryDate": "تاريخ الانتهاء",
+      "notes": "ملاحظات",
+      "notesPlaceholder": "ملاحظات اختيارية...",
+      "filterType": "تصفية حسب النوع",
+      "filterStatus": "تصفية حسب الحالة",
+      "expired": "وثائق منتهية الصلاحية",
+      "expiredDesc": "هذه الوثائق تحتاج إلى تجديد فوري",
+      "expiringSoon": "وثائق قريبة الانتهاء",
+      "expiringDesc": "هذه الوثائق تنتهي خلال 30 يوماً",
+      "daysLeft": "{{days}} يوم متبقي",
+      "daysExpired": "انتهت منذ {{days}} يوم",
+      "deleteTitle": "حذف الوثيقة",
+      "deleteDesc": "هذا الإجراء لا يمكن التراجع عنه. سيتم حذف الوثيقة نهائياً.",
+      "types": {
+        "insurance": "التأمين",
+        "registration": "رخصة السير",
+        "inspection": "الفحص التقني",
+        "contract": "العقد",
+        "invoice": "الفاتورة",
+        "other": "أخرى"
+      },
+      "status": {
+        "valid": "صالح",
+        "expiring": "قريب الانتهاء",
+        "expired": "منتهي"
+      },
+      "uploaded": "تم الرفع",
+      "noExpiry": "بدون تاريخ انتهاء",
+      "validDocuments": "وثائق صالحة",
+      "statusWillBe": "ستكون الحالة",
+      "noDocuments": "لا توجد وثائق",
+      "createSuccess": "تم إنشاء الوثيقة بنجاح",
+      "updateSuccess": "تم تحديث الوثيقة بنجاح",
+      "deleteSuccess": "تم حذف الوثيقة بنجاح",
+      "saveFailed": "فشل حفظ الوثيقة",
+      "deleteFailed": "فشل حذف الوثيقة",
+      "errors": {
+        "nameRequired": "اسم الوثيقة مطلوب",
+        "fileRequired": "يرجى رفع ملف"
+      }
+    },
+    "maintenance": {
+      "title": "إدارة الصيانة",
+      "total": "إجمالي السجلات",
+      "add": "إضافة صيانة",
+      "edit": "تعديل الصيانة",
+      "car": "السيارة",
+      "selectCar": "اختر سيارة",
+      "type": "نوع الصيانة",
+      "description": "الوصف",
+      "cost": "التكلفة",
+      "mileage": "عداد المسافة",
+      "scheduledDate": "التاريخ المقرر",
+      "vendor": "مقدم الخدمة",
+      "vendorPlaceholder": "اسم الورشة أو مقدم الخدمة",
+      "notes": "ملاحظات",
+      "filterStatus": "تصفية حسب الحالة",
+      "scheduled": "مجدولة",
+      "inProgress": "قيد التنفيذ",
+      "totalCost": "التكلفة الإجمالية",
+      "completedOn": "اكتملت في",
+      "markComplete": "تحديد كمكتملة",
+      "deleteTitle": "حذف السجل",
+      "deleteDesc": "هذا الإجراء لا يمكن التراجع عنه. سيتم حذف السجل نهائياً.",
+      "types": {
+        "oil_change": "تغيير الزيت",
+        "tire_rotation": "تبديل الإطارات",
+        "brake_service": "خدمة الفرامل",
+        "general_service": "صيانة عامة",
+        "repair": "إصلاح",
+        "inspection": "فحص تقني",
+        "other": "أخرى"
+      },
+      "status": {
+        "scheduled": "مجدولة",
+        "in_progress": "قيد التنفيذ",
+        "completed": "مكتملة",
+        "cancelled": "ملغاة"
+      },
+      "completed": "مكتملة",
+      "noRecords": "لا توجد سجلات صيانة",
+      "createSuccess": "تم إنشاء سجل الصيانة بنجاح",
+      "updateSuccess": "تم تحديث سجل الصيانة بنجاح",
+      "deleteSuccess": "تم حذف سجل الصيانة بنجاح",
+      "statusUpdated": "تم تحديث الحالة بنجاح",
+      "statusUpdateFailed": "فشل تحديث الحالة",
+      "saveFailed": "فشل الحفظ",
+      "deleteFailed": "فشل الحذف",
+      "errors": {
+        "carRequired": "يرجى اختيار سيارة",
+        "descriptionRequired": "الوصف مطلوب",
+        "costInvalid": "يجب أن تكون التكلفة موجبة",
+        "dateRequired": "التاريخ المقرر مطلوب"
+      }
+    },
+    "payments": {
+      "title": "إدارة المدفوعات",
+      "total": "إجمالي المدفوعات",
+      "edit": "تعديل الدفعة",
+      "amount": "المبلغ",
+      "method": "الطريقة",
+      "date": "التاريخ",
+      "reference": "المرجع",
+      "referencePlaceholder": "رقم العملية",
+      "notes": "ملاحظات",
+      "filterStatus": "تصفية حسب الحالة",
+      "filterMethod": "تصفية حسب الطريقة",
+      "today": "اليوم",
+      "thisWeek": "هذا الأسبوع",
+      "thisMonth": "هذا الشهر",
+      "pending": "قيد الانتظار",
+      "markPaid": "تحديد كمدفوع",
+      "deleteTitle": "حذف الدفعة",
+      "deleteDesc": "هذا الإجراء لا يمكن التراجع عنه. سيتم حذف الدفعة نهائياً.",
+      "methods": {
+        "cash": "نقداً",
+        "card": "بطاقة بنكية",
+        "transfer": "تحويل بنكي",
+        "not_set": "غير محدد"
+      },
+      "status": {
+        "pending": "قيد الانتظار",
+        "paid": "مدفوع",
+        "partial": "جزئي",
+        "refunded": "مُسترد"
+      },
+      "noPayments": "لا توجد مدفوعات",
+      "updateSuccess": "تم تحديث الدفعة بنجاح",
+      "deleteSuccess": "تم حذف الدفعة بنجاح",
+      "statusUpdated": "تم تحديث حالة الدفع",
+      "statusUpdateFailed": "فشل تحديث الحالة",
+      "methodUpdated": "تم تحديث طريقة الدفع",
+      "methodUpdateFailed": "فشل تحديث الطريقة",
+      "saveFailed": "فشل حفظ الدفعة",
+      "deleteFailed": "فشل حذف الدفعة",
+      "errors": {
+        "amountRequired": "يجب أن يكون المبلغ أكبر من 0"
+      }
+    },
+    "contracts": {
+      "title": "العقود",
+      "pageDesc": "أنشئ وأدر عقود التأجير لحجوزاتك",
+      "newContract": "عقد جديد",
+      "totalContracts": "إجمالي العقود",
+      "signedContracts": "موقعة",
+      "needContracts": "تحتاج عقود",
+      "noContracts": "لا توجد عقود",
+      "noContractsDesc": "أنشئ أول عقد باختيار حجز مؤكد أدناه.",
+      "createFirst": "إنشاء أول عقد",
+      "view": "عرض",
+      "createdOn": "أُنشئ في",
+      "wizardTitle": "إنشاء عقد جديد",
+      "stepReservation": "الحجز",
+      "stepReview": "المراجعة",
+      "stepGenerate": "الإنشاء",
+      "step1Desc": "اختر الحجز الذي تريد إنشاء عقد له.",
+      "step2Desc": "راجع المعلومات المُعبأة تلقائياً وعدّلها إن لزم.",
+      "client": "العميل",
+      "vehicle": "السيارة",
+      "period": "الفترة",
+      "language": "لغة العقد",
+      "notes": "ملاحظات إضافية",
+      "notesPlaceholder": "شروط خاصة أو ملاحظات لهذا العقد...",
+      "readyToGenerate": "جاهز للإنشاء",
+      "generateDesc": "سيتم إنشاء عقدك بجميع المعلومات أعلاه. يمكنك طباعته أو مشاركته فوراً.",
+      "generateNow": "إنشاء العقد",
+      "generated": "تم إنشاء العقد!",
+      "generatedDesc": "العقد {{number}} جاهز",
+      "deleted": "تم حذف العقد",
+      "deletedDesc": "تم حذف العقد",
+      "deleteTitle": "حذف العقد؟",
+      "deleteDesc": "لا يمكن التراجع عن هذا. سيتم حذف العقد نهائياً.",
+      "preview": "معاينة العقد",
+      "print": "طباعة",
+      "signed": "موقع",
+      "error": "حدث خطأ ما",
+      "start_date": "تاريخ البدء",
+      "end_date": "تاريخ الانتهاء",
+      "total_price": "السعر الإجمالي",
+      "contract_draft_status": "مسودة",
+      "errors": {
+        "start_date_required": "تاريخ البدء مطلوب",
+        "end_date_required": "تاريخ الانتهاء مطلوب",
+        "end_before_start": "يجب أن يكون تاريخ الانتهاء بعد تاريخ البدء",
+        "total_price_invalid": "السعر الإجمالي غير صالح"
+      }
+    },
+    "settings": {
+      "title": "الإعدادات",
+      "branding": "العلامة التجارية",
+      "logo": "الشعار",
+      "primaryColor": "اللون الرئيسي",
+      "secondaryColor": "اللون الثانوي",
+      "contactInfo": "معلومات الاتصال",
+      "socialLinks": "روابط التواصل"
+    },
+    "nav": {
+      "dashboard": "لوحة التحكم",
+      "cars": "السيارات",
+      "reservations": "الحجوزات",
+      "documents": "الوثائق",
+      "maintenance": "الصيانة",
+      "contracts": "العقود",
+      "payments": "المدفوعات",
+      "settings": "الإعدادات",
+      "logout": "تسجيل الخروج"
+    },
+    "apiNotice": "جاهز للتكامل مع خادم Laravel"
+  }
+}

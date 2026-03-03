@@ -1,0 +1,577 @@
+{
+  "common": {
+    "bookNow": "Réserver",
+    "viewDetails": "Voir Détails",
+    "perDay": "/jour",
+    "available": "Disponible",
+    "unavailable": "Indisponible",
+    "from": "Du",
+    "to": "Au",
+    "total": "Total",
+    "submit": "Soumettre",
+    "cancel": "Annuler",
+    "confirm": "Confirmer",
+    "save": "Enregistrer",
+    "delete": "Supprimer",
+    "edit": "Modifier",
+    "search": "Rechercher",
+    "filter": "Filtrer",
+    "reset": "Réinitialiser",
+    "loading": "Chargement...",
+    "noResults": "Aucun résultat trouvé",
+    "currency": "MAD",
+    "allRightsReserved": "Tous Droits Réservés",
+    "success": "Succès",
+    "error": "Erreur",
+    "updating": "Mise à jour...",
+    "continue": "Continuer",
+    "back": "Retour"
+  },
+  "nav": {
+    "home": "Accueil",
+    "cars": "Véhicules",
+    "howItWorks": "Comment ça marche",
+    "about": "À Propos",
+    "faq": "FAQ",
+    "contact": "Contact",
+    "reserve": "Réserver",
+    "admin": "Admin"
+  },
+  "hero": {
+    "badge": "Location de Voitures à Tanger",
+    "title": "Votre Agence de",
+    "titleAccent": "Location de Confiance",
+    "subtitle": "Véhicules de qualité, prix transparents et service personnalisé. Nous sommes là pour faciliter votre voyage.",
+    "cta": "Voir Nos Véhicules",
+    "ctaSecondary": "Nous Contacter",
+    "highlight1": "Prix transparents",
+    "highlight2": "Voitures bien entretenues",
+    "highlight3": "Agence locale"
+  },
+  "whatsapp": {
+    "defaultMessage": "Bonjour, je souhaite louer une voiture."
+  },
+  "services": {
+    "title": "Nos Services",
+    "subtitle": "Tout ce qu'il vous faut pour une location en toute simplicité",
+    "rental": {
+      "title": "Location de Voitures",
+      "description": "Large choix de véhicules de qualité pour tous vos besoins"
+    },
+    "shortLong": {
+      "title": "Courte & Longue Durée",
+      "description": "Options de location à la journée, semaine ou au mois"
+    },
+    "delivery": {
+      "title": "Livraison du Véhicule",
+      "description": "Nous livrons la voiture où vous voulez à Tanger"
+    },
+    "airport": {
+      "title": "Accueil Aéroport",
+      "description": "Service d'accueil à l'aéroport Tanger Ibn Battouta"
+    }
+  },
+  "howItWorks": {
+    "title": "Comment Louer",
+    "subtitle": "Louer une voiture chez nous, c'est simple",
+    "step1": {
+      "title": "Choisissez un Véhicule",
+      "description": "Parcourez nos voitures et choisissez celle qui vous convient"
+    },
+    "step2": {
+      "title": "Contactez-Nous",
+      "description": "Appelez-nous ou envoyez un WhatsApp avec vos dates"
+    },
+    "step3": {
+      "title": "Récupérez & Roulez",
+      "description": "Nous préparerons la voiture pour vous"
+    }
+  },
+  "advantages": {
+    "title": "Pourquoi Nous Choisir",
+    "subtitle": "Découvrez l'excellence à chaque location",
+    "support": {
+      "title": "Assistance 24/7",
+      "description": "Support disponible jour et nuit pour votre tranquillité"
+    },
+    "fleet": {
+      "title": "Flotte Récente",
+      "description": "Véhicules modernes et bien entretenus à votre service"
+    },
+    "payment": {
+      "title": "Paiement à la Livraison",
+      "description": "Options de paiement flexibles pour votre commodité"
+    },
+    "insurance": {
+      "title": "Assurance Incluse",
+      "description": "Couverture complète pour des voyages sans souci"
+    }
+  },
+  "trust": {
+    "title": "Des Milliers Nous Font Confiance",
+    "subtitle": "Excellence en location de voitures depuis 2014",
+    "yearsExperience": "Ans d'Expérience",
+    "vehiclesFleet": "Véhicules en Flotte",
+    "happyClients": "Clients Satisfaits",
+    "rating": "Note Clients"
+  },
+  "benefits": {
+    "badge": "Pourquoi Cette Agence",
+    "title": "Pourquoi Nous Choisir",
+    "subtitle": "Une agence locale en qui vous pouvez avoir confiance",
+    "noHiddenFees": {
+      "title": "Prix Transparents",
+      "description": "Le prix affiché est le prix final. Pas de frais cachés."
+    },
+    "newVehicles": {
+      "title": "Voitures Bien Entretenues",
+      "description": "Nos véhicules sont régulièrement entretenus et toujours propres"
+    },
+    "fastBooking": {
+      "title": "Réservation Facile",
+      "description": "Réservez par téléphone ou WhatsApp — nous répondons rapidement"
+    },
+    "localAgency": {
+      "title": "Agence Locale à Tanger",
+      "description": "Nous connaissons la région et sommes toujours proches si besoin"
+    },
+    "support24": {
+      "title": "Support Disponible",
+      "description": "Appelez-nous à tout moment — nous sommes là pour vous aider"
+    },
+    "flexiblePayment": {
+      "title": "Paiement Flexible",
+      "description": "Espèces ou carte, payez lors de la prise en charge du véhicule"
+    }
+  },
+  "cta": {
+    "title": "Besoin d'une Voiture ?",
+    "subtitle": "Contactez-nous et nous nous occupons du reste",
+    "button": "Voir les Véhicules",
+    "callUs": "Appelez-Nous",
+    "noCommitment": "Annulation gratuite jusqu'à 24h avant la prise en charge"
+  },
+  "cars": {
+    "title": "Notre Flotte",
+    "subtitle": "Choisissez parmi notre sélection de véhicules de qualité",
+    "filters": {
+      "all": "Tous",
+      "price": "Prix",
+      "transmission": "Transmission",
+      "automatic": "Automatique",
+      "manual": "Manuelle",
+      "fuel": "Carburant",
+      "petrol": "Essence",
+      "diesel": "Diesel",
+      "hybrid": "Hybride",
+      "electric": "Électrique",
+      "undefined": "N/D",
+      "null": "N/D",
+      "year": "Année",
+      "availability": "Disponibilité"
+    },
+    "specs": {
+      "seats": "Places",
+      "doors": "Portes",
+      "luggage": "Bagages",
+      "ac": "Clim"
+    }
+  },
+  "booking": {
+    "title": "Réserver ce véhicule",
+    "startDate": "Date de début",
+    "endDate": "Date de fin",
+    "pickupLocation": "Lieu de prise",
+    "returnLocation": "Lieu de retour",
+    "pricePerDay": "Prix par jour",
+    "duration": "Durée",
+    "days": "jours",
+    "total": "Total",
+    "contactInfo": "Vos Informations",
+    "name": "Nom complet",
+    "email": "Email",
+    "phone": "Téléphone",
+    "submitting": "Traitement...",
+    "success": "Réservation effectuée avec succès !",
+    "freeCancellation": "Annulation gratuite jusqu'à 24h avant la prise en charge.",
+    "payOnSite": "Aucun paiement requis aujourd'hui. Réglez sur place.",
+    "completeProfileMsg": "Veuillez compléter vos informations pour cette réservation.",
+    "errors": {
+      "dates": "Veuillez sélectionner les dates de réservation",
+      "contact": "Veuillez remplir vos informations de contact"
+    }
+  },
+  "reservation": {
+    "title": "Complétez Votre Réservation",
+    "pickupDate": "Date de Prise en Charge",
+    "returnDate": "Date de Retour",
+    "pickupLocation": "Lieu de Prise en Charge",
+    "returnLocation": "Lieu de Retour",
+    "personalInfo": "Informations Personnelles",
+    "fullName": "Nom Complet",
+    "email": "Adresse Email",
+    "phone": "Numéro de Téléphone",
+    "idNumber": "CIN/Passeport",
+    "totalPrice": "Prix Total",
+    "days": "jours",
+    "confirmReservation": "Confirmer la Réservation",
+    "status": {
+      "pending": "En Attente",
+      "confirmed": "Confirmée",
+      "refused": "Refusée",
+      "completed": "Terminée",
+      "active": "Active",
+      "cancelled": "Annulée"
+    },
+    "success": "Réservation soumise avec succès !",
+    "successMessage": "Nous vous contacterons bientôt pour confirmer votre réservation."
+  },
+  "about": {
+    "title": "À Propos de Nous",
+    "subtitle": "Votre Partenaire de Confiance à Tanger",
+    "description": "Avec des années d'expérience dans la location de voitures à Tanger, nous sommes fiers de fournir un service exceptionnel et des véhicules de qualité à nos clients.",
+    "mission": {
+      "title": "Notre Mission",
+      "description": "Fournir des services de location de voitures fiables, abordables et premium qui dépassent les attentes des clients."
+    },
+    "vision": {
+      "title": "Notre Vision",
+      "description": "Devenir le leader de la location de voitures au Maroc, reconnu pour notre engagement envers l'excellence."
+    },
+    "values": {
+      "title": "Nos Valeurs",
+      "quality": "Qualité",
+      "trust": "Confiance",
+      "customer": "Client d'Abord",
+      "innovation": "Innovation"
+    }
+  },
+  "faq": {
+    "title": "Questions Fréquentes",
+    "subtitle": "Trouvez les réponses à vos questions",
+    "questions": {
+      "age": {
+        "question": "Quel est l'âge minimum requis ?",
+        "answer": "L'âge minimum pour louer une voiture est de 21 ans. Les conducteurs doivent avoir un permis valide depuis au moins 2 ans."
+      },
+      "documents": {
+        "question": "Quels documents dois-je fournir ?",
+        "answer": "Vous avez besoin d'un permis de conduire valide, d'une CIN ou passeport, et d'une carte de crédit pour la caution."
+      },
+      "cancellation": {
+        "question": "Quelle est la politique d'annulation ?",
+        "answer": "Annulation gratuite jusqu'à 24h avant la prise en charge. Les annulations dans les 24h peuvent entraîner des frais."
+      },
+      "mileage": {
+        "question": "Y a-t-il une limite de kilométrage ?",
+        "answer": "Nos locations standard incluent 250km par jour. Les kilomètres supplémentaires sont facturés à un tarif nominal."
+      },
+      "payment": {
+        "question": "Quels modes de paiement sont acceptés ?",
+        "answer": "Nous acceptons le paiement à la livraison, les cartes de crédit et les virements bancaires. Une caution est requise."
+      },
+      "insurance": {
+        "question": "L'assurance est-elle incluse ?",
+        "answer": "Oui, l'assurance de base est incluse dans toutes les locations. Des options de couverture supplémentaires sont disponibles."
+      }
+    }
+  },
+  "contact": {
+    "title": "Contactez-Nous",
+    "subtitle": "Nous sommes là pour vous aider",
+    "getInTouch": "Entrer en Contact",
+    "address": "Adresse",
+    "phone": "Téléphone",
+    "email": "Email",
+    "country": "Maroc",
+    "workingHours": "Horaires d'Ouverture",
+    "everyday": "Tous les jours",
+    "sendMessage": "Envoyer un Message",
+    "name": "Votre Nom",
+    "message": "Votre Message",
+    "whatsapp": "Discuter sur WhatsApp"
+  },
+  "footer": {
+    "description": "Services de location de voitures premium à Tanger, Maroc. Véhicules de qualité, service exceptionnel.",
+    "quickLinks": "Liens Rapides",
+    "followUs": "Suivez-Nous",
+    "newsletter": "Newsletter",
+    "newsletterText": "Abonnez-vous pour les mises à jour et offres spéciales",
+    "subscribe": "S'abonner",
+    "enterEmail": "Entrez votre email"
+  },
+  "admin": {
+    "login": {
+      "title": "Connexion Admin",
+      "subtitle": "Accédez à votre tableau de bord",
+      "email": "Email",
+      "password": "Mot de passe",
+      "signIn": "Se Connecter",
+      "forgotPassword": "Mot de passe oublié ?"
+    },
+    "dashboard": {
+      "title": "Tableau de Bord",
+      "welcome": "Bienvenue",
+      "totalCars": "Total Voitures",
+      "availableCars": "Voitures Disponibles",
+      "totalReservations": "Réservations",
+      "revenue": "Revenus",
+      "recentReservations": "Réservations Récentes",
+      "viewAll": "Voir Tout"
+    },
+    "notifications": {
+      "title": "Notifications",
+      "empty": "Aucune notification",
+      "newReservation": "Nouvelle Réservation",
+      "markAllRead": "Tout marquer comme lu",
+      "viewAll": "Voir toutes les réservations"
+    },
+    "cars": {
+      "title": "Gestion des Voitures",
+      "addCar": "Ajouter une Voiture",
+      "editCar": "Modifier la Voiture",
+      "deleteCar": "Supprimer la Voiture",
+      "carName": "Nom de la Voiture",
+      "brand": "Marque",
+      "model": "Modèle",
+      "year": "Année",
+      "pricePerDay": "Prix par Jour",
+      "transmission": "Transmission",
+      "fuelType": "Type de Carburant",
+      "seats": "Places",
+      "availability": "Disponibilité",
+      "image": "Image",
+      "uploadImage": "Télécharger Image"
+    },
+    "reservations": {
+      "title": "Réservations",
+      "customer": "Client",
+      "car": "Voiture",
+      "dates": "Dates",
+      "status": "Statut",
+      "actions": "Actions",
+      "approve": "Approuver",
+      "reject": "Rejeter"
+    },
+    "documents": {
+      "title": "Gestion des Documents",
+      "total": "documents au total",
+      "add": "Ajouter un Document",
+      "edit": "Modifier le Document",
+      "car": "Voiture",
+      "selectCar": "Sélectionner une voiture",
+      "noCar": "Aucune voiture (général)",
+      "type": "Type de Document",
+      "name": "Nom du Document",
+      "namePlaceholder": "Ex : Police d'assurance 2024",
+      "file": "Fichier",
+      "expiryDate": "Date d'Expiration",
+      "notes": "Notes",
+      "notesPlaceholder": "Notes optionnelles...",
+      "filterType": "Filtrer par type",
+      "filterStatus": "Filtrer par statut",
+      "expired": "Documents Expirés",
+      "expiredDesc": "Ces documents nécessitent un renouvellement immédiat",
+      "expiringSoon": "Documents Expirant Bientôt",
+      "expiringDesc": "Ces documents expirent dans les 30 prochains jours",
+      "daysLeft": "{{days}} jours restants",
+      "daysExpired": "Expiré depuis {{days}} jours",
+      "deleteTitle": "Supprimer le Document",
+      "deleteDesc": "Cette action est irréversible. Le document sera définitivement supprimé.",
+      "types": {
+        "insurance": "Assurance",
+        "registration": "Carte Grise",
+        "inspection": "Contrôle Technique",
+        "contract": "Contrat",
+        "invoice": "Facture",
+        "other": "Autre"
+      },
+      "status": {
+        "valid": "Valide",
+        "expiring": "Expire Bientôt",
+        "expired": "Expiré"
+      },
+      "uploaded": "Téléversé",
+      "noExpiry": "Sans expiration",
+      "validDocuments": "Documents Valides",
+      "statusWillBe": "Le statut sera",
+      "noDocuments": "Aucun document trouvé",
+      "createSuccess": "Document créé avec succès",
+      "updateSuccess": "Document mis à jour avec succès",
+      "deleteSuccess": "Document supprimé avec succès",
+      "saveFailed": "Échec de l'enregistrement du document",
+      "deleteFailed": "Échec de la suppression du document",
+      "errors": {
+        "nameRequired": "Le nom du document est requis",
+        "fileRequired": "Veuillez téléverser un fichier"
+      }
+    },
+    "maintenance": {
+      "title": "Gestion de la Maintenance",
+      "total": "enregistrements au total",
+      "add": "Ajouter une Maintenance",
+      "edit": "Modifier la Maintenance",
+      "car": "Voiture",
+      "selectCar": "Sélectionner une voiture",
+      "type": "Type de Maintenance",
+      "description": "Description",
+      "cost": "Coût",
+      "mileage": "Kilométrage",
+      "scheduledDate": "Date Prévue",
+      "vendor": "Prestataire",
+      "vendorPlaceholder": "Nom du garage ou prestataire",
+      "notes": "Notes",
+      "filterStatus": "Filtrer par statut",
+      "scheduled": "Planifiées",
+      "inProgress": "En Cours",
+      "totalCost": "Coût Total",
+      "completedOn": "Terminée le",
+      "markComplete": "Marquer comme terminée",
+      "deleteTitle": "Supprimer l'Enregistrement",
+      "deleteDesc": "Cette action est irréversible. L'enregistrement sera définitivement supprimé.",
+      "types": {
+        "oil_change": "Vidange",
+        "tire_rotation": "Rotation des Pneus",
+        "brake_service": "Service Freins",
+        "general_service": "Entretien Général",
+        "repair": "Réparation",
+        "inspection": "Contrôle Technique",
+        "other": "Autre"
+      },
+      "status": {
+        "scheduled": "Planifiée",
+        "in_progress": "En Cours",
+        "completed": "Terminée",
+        "cancelled": "Annulée"
+      },
+      "completed": "Terminées",
+      "noRecords": "Aucun enregistrement de maintenance trouvé",
+      "createSuccess": "Enregistrement créé avec succès",
+      "updateSuccess": "Enregistrement mis à jour avec succès",
+      "deleteSuccess": "Enregistrement supprimé avec succès",
+      "statusUpdated": "Statut mis à jour avec succès",
+      "statusUpdateFailed": "Échec de la mise à jour du statut",
+      "saveFailed": "Échec de l'enregistrement",
+      "deleteFailed": "Échec de la suppression",
+      "errors": {
+        "carRequired": "Veuillez sélectionner une voiture",
+        "descriptionRequired": "La description est requise",
+        "costInvalid": "Le coût doit être positif",
+        "dateRequired": "La date prévue est requise"
+      }
+    },
+    "payments": {
+      "title": "Gestion des Paiements",
+      "total": "paiements au total",
+      "edit": "Modifier le Paiement",
+      "amount": "Montant",
+      "method": "Méthode",
+      "date": "Date",
+      "reference": "Référence",
+      "referencePlaceholder": "Numéro de transaction",
+      "notes": "Notes",
+      "filterStatus": "Filtrer par statut",
+      "filterMethod": "Filtrer par méthode",
+      "today": "Aujourd'hui",
+      "thisWeek": "Cette Semaine",
+      "thisMonth": "Ce Mois",
+      "pending": "En Attente",
+      "markPaid": "Marquer comme payé",
+      "deleteTitle": "Supprimer le Paiement",
+      "deleteDesc": "Cette action est irréversible. Le paiement sera définitivement supprimé.",
+      "methods": {
+        "cash": "Espèces",
+        "card": "Carte Bancaire",
+        "transfer": "Virement",
+        "not_set": "Non Défini"
+      },
+      "status": {
+        "pending": "En Attente",
+        "paid": "Payé",
+        "partial": "Partiel",
+        "refunded": "Remboursé"
+      },
+      "noPayments": "Aucun paiement trouvé",
+      "updateSuccess": "Paiement mis à jour avec succès",
+      "deleteSuccess": "Paiement supprimé avec succès",
+      "statusUpdated": "Statut du paiement mis à jour",
+      "statusUpdateFailed": "Échec de la mise à jour du statut",
+      "methodUpdated": "Méthode de paiement mise à jour",
+      "methodUpdateFailed": "Échec de la mise à jour de la méthode",
+      "saveFailed": "Échec de l'enregistrement du paiement",
+      "deleteFailed": "Échec de la suppression du paiement",
+      "errors": {
+        "amountRequired": "Le montant doit être supérieur à 0"
+      }
+    },
+    "contracts": {
+      "title": "Contrats",
+      "pageDesc": "Générez et gérez les contrats de location pour vos réservations",
+      "newContract": "Nouveau Contrat",
+      "totalContracts": "Total Contrats",
+      "signedContracts": "Signés",
+      "needContracts": "À Créer",
+      "noContracts": "Aucun contrat",
+      "noContractsDesc": "Créez votre premier contrat en sélectionnant une réservation confirmée.",
+      "createFirst": "Créer le Premier Contrat",
+      "view": "Voir",
+      "createdOn": "Créé le",
+      "wizardTitle": "Créer un Nouveau Contrat",
+      "stepReservation": "Réservation",
+      "stepReview": "Vérification",
+      "stepGenerate": "Générer",
+      "step1Desc": "Sélectionnez la réservation pour laquelle créer un contrat.",
+      "step2Desc": "Vérifiez les informations pré-remplies et ajustez si nécessaire.",
+      "client": "Client",
+      "vehicle": "Véhicule",
+      "period": "Période",
+      "language": "Langue du Contrat",
+      "notes": "Notes Supplémentaires",
+      "notesPlaceholder": "Conditions spéciales ou notes pour ce contrat...",
+      "readyToGenerate": "Prêt à Générer",
+      "generateDesc": "Votre contrat sera créé avec toutes les informations ci-dessus. Vous pourrez l'imprimer ou le partager immédiatement.",
+      "generateNow": "Générer le Contrat",
+      "generated": "Contrat Créé !",
+      "generatedDesc": "Le contrat {{number}} est prêt",
+      "deleted": "Contrat Supprimé",
+      "deletedDesc": "Le contrat a été supprimé",
+      "deleteTitle": "Supprimer le Contrat ?",
+      "deleteDesc": "Cette action est irréversible. Le contrat sera définitivement supprimé.",
+      "preview": "Aperçu du Contrat",
+      "print": "Imprimer",
+      "signed": "Signé",
+      "error": "Une erreur est survenue",
+      "start_date": "Date de début",
+      "end_date": "Date de fin",
+      "total_price": "Prix Total",
+      "contract_draft_status": "Brouillon",
+      "errors": {
+        "start_date_required": "La date de début est requise",
+        "end_date_required": "La date de fin est requise",
+        "end_before_start": "La date de fin doit être après la date de début",
+        "total_price_invalid": "Le prix total est invalide"
+      }
+    },
+    "settings": {
+      "title": "Paramètres",
+      "branding": "Image de Marque",
+      "logo": "Logo",
+      "primaryColor": "Couleur Principale",
+      "secondaryColor": "Couleur Secondaire",
+      "contactInfo": "Informations de Contact",
+      "socialLinks": "Liens Sociaux"
+    },
+    "nav": {
+      "dashboard": "Tableau de Bord",
+      "cars": "Voitures",
+      "reservations": "Réservations",
+      "documents": "Documents",
+      "maintenance": "Maintenance",
+      "contracts": "Contrats",
+      "payments": "Paiements",
+      "settings": "Paramètres",
+      "logout": "Déconnexion"
+    },
+    "apiNotice": "Prêt pour l'intégration backend Laravel"
+  }
+}
