@@ -76,7 +76,7 @@ Voici les identifiants générés par le seed :
 | Rôle | Email | Mot de passe |
 | :--- | :--- | :--- |
 | **Administrateur** | `admin@admin.com` | `password` |
-| **Staff** | `staff@elite.com` | `password` |
+| **Staff** | `staff@staff.com` | `password` |
 
 ---
 
