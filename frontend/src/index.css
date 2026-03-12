@@ -326,4 +326,13 @@
       transform: translateX(0);
     }
   }
+
+  /* Hide scrollbar while keeping scroll functional */
+  .scrollbar-hide {
+    -ms-overflow-style: none;   /* IE and Edge */
+    scrollbar-width: none;      /* Firefox */
+  }
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;              /* Chrome, Safari, Opera */
+  }
 }

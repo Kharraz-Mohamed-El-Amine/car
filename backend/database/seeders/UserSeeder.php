@@ -20,6 +20,17 @@ class UserSeeder extends Seeder
             ]
         );
 
+        User::updateOrCreate(
+            ['email' => 'staff@staff.com'],
+            [
+                'name'     => 'Staff User',
+                'email'    => 'staff@staff.com',
+                'password' => Hash::make('password'),
+                'role'     => 'staff',
+            ]
+        );
+
         $this->command->info('Admin user created: admin@admin.com / password');
+        $this->command->info('Staff user created: staff@staff.com / password');
     }
 }

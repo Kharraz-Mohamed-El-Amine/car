@@ -213,10 +213,7 @@ const FileUpload = ({
           Browse Files
         </Button>
 
-        {/* API Ready Notice */}
-        <p className="text-[10px] text-muted-foreground/60 mt-2">
-          Ready for Laravel API integration
-        </p>
+        
       </div>
 
       {/* File previews */}

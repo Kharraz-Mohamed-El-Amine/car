@@ -7,8 +7,10 @@ import FooterSection from '@/components/sections/FooterSection';
 import WhatsAppButton from '@/components/WhatsAppButton';
 import { format, parseISO } from 'date-fns';
 import { Reservation } from '@/types';
+import { useTranslation } from 'react-i18next';
 
 const BookingSuccessPage = () => {
+    const { t } = useTranslation();
     const navigate = useNavigate();
     const location = useLocation();
     const reservation = location.state?.reservation as any;
@@ -30,23 +32,23 @@ const BookingSuccessPage = () => {
                         <CheckCircle className="h-12 w-12" />
                     </div>
 
-                    <h1 className="text-4xl font-heading font-bold mb-4">Réservation reçue !</h1>
+                    <h1 className="text-4xl font-heading font-bold mb-4">{t('booking_success.title')}</h1>
                     <p className="text-xl text-muted-foreground mb-12">
-                        Votre demande est en attente de validation par notre équipe.
+                        {t('booking_success.description')}
                     </p>
 
                     <Card className="bg-dark-800 border-border/50 rounded-3xl overflow-hidden mb-12 text-left">
                         <CardContent className="p-8 space-y-6">
                             <h3 className="text-lg font-bold flex items-center gap-2">
                                 <Info className="h-5 w-5 text-primary" />
-                                {reservation?.car ? `${reservation.car.brand} ${reservation.car.model}` : 'Récapitulatif'}
+                                {reservation?.car ? `${reservation.car.brand} ${reservation.car.model}` : t('booking_success.summary')}
                             </h3>
 
                             <div className="grid grid-cols-2 gap-8">
                                 <div className="space-y-1">
                                     <div className="text-sm text-muted-foreground flex items-center gap-2">
                                         <Calendar className="h-4 w-4" />
-                                        Date de début
+                                        {t('booking_success.start_date')}
                                     </div>
                                     <div className="font-bold">
                                         {sDate ? format(sDate, "dd/MM/yyyy") : "N/A"}
@@ -55,7 +57,7 @@ const BookingSuccessPage = () => {
                                 <div className="space-y-1">
                                     <div className="text-sm text-muted-foreground flex items-center gap-2">
                                         <Calendar className="h-4 w-4" />
-                                        Date de fin
+                                        {t('booking_success.end_date')}
                                     </div>
                                     <div className="font-bold">
                                         {eDate ? format(eDate, "dd/MM/yyyy") : "N/A"}
@@ -66,7 +68,7 @@ const BookingSuccessPage = () => {
                             <div className="bg-primary/5 rounded-2xl p-4 flex items-start gap-3 border border-primary/20 mt-4">
                                 <Info className="h-5 w-5 text-primary shrink-0 mt-0.5" />
                                 <p className="text-sm text-muted-foreground">
-                                    Nous allons examiner votre demande et vous confirmer la disponibilité du véhicule sous 1 heure par téléphone ou email.
+                                    {t('booking_success.info_message')}
                                 </p>
                             </div>
                         </CardContent>
@@ -79,7 +81,7 @@ const BookingSuccessPage = () => {
                             onClick={() => navigate('/')}
                         >
                             <Home className="mr-2 h-5 w-5" />
-                            Retour à l'accueil
+                            {t('booking_success.back_home')}
                         </Button>
                     </div>
                 </div>

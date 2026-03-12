@@ -101,30 +101,22 @@ class PaymentController extends Controller
         $payment->load(['reservation.car']);
         $lang = $request->query('lang', 'fr');
 
+        $arabic = new \ArPHP\I18N\Arabic();
+        
         $html = view('payments.receipt', [
             'payment' => $payment,
             'lang'    => $lang,
+            'arabic'  => $arabic,
         ])->render();
 
-        if ($lang === 'ar') {
-            $mpdf = new \Mpdf\Mpdf([
-                'mode'              => 'utf-8',
-                'format'            => 'A4',
-                'default_font'      => 'xbriyaz',
-                'default_font_size' => 11,
-                'autoArabic'        => true,
-                'autoLangToFont'    => true,
-                'tempDir'           => storage_path('app/temp'),
+        $pdf = \Barryvdh\DomPDF\Facade\Pdf::loadHTML($html)
+            ->setPaper('a4', 'portrait')
+            ->setOptions([
+                'isRemoteEnabled' => true,
+                'isHtml5ParserEnabled' => true,
+                'defaultFont' => 'DejaVu Sans',
             ]);
-            $mpdf->SetDirectionality('rtl');
-            $mpdf->WriteHTML($html);
-            return response($mpdf->Output('', \Mpdf\Output\Destination::STRING_RETURN), 200, [
-                'Content-Type'        => 'application/pdf',
-                'Content-Disposition' => "attachment; filename=\"Recu_Paiement_{$payment->id}.pdf\"",
-            ]);
-        }
-
-        $pdf = \Barryvdh\DomPDF\Facade\Pdf::loadHTML($html);
+            
         return $pdf->download("Recu_Paiement_{$payment->id}.pdf");
     }
 }

@@ -418,10 +418,7 @@ const AdminMaintenancePage = () => {
                   {t('common.save')}
                 </Button>
 
-                {/* API Ready Notice */}
-                <p className="text-xs text-muted-foreground text-center">
-                  {t('admin.apiNotice')}
-                </p>
+                
               </div>
             </DialogContent>
           </Dialog>

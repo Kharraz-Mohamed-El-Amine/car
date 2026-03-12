@@ -171,11 +171,15 @@
       "availability": "Availability"
     },
     "specs": {
+      "transmission": "Transmission",
+      "fuel": "Fuel",
       "seats": "Seats",
       "doors": "Doors",
       "luggage": "Luggage",
-      "ac": "A/C"
-    }
+      "ac": "A/C",
+      "air_conditioning": "Air Conditioning"
+    },
+    "description_fallback": "An exceptional driving experience combining comfort and performance."
   },
   "booking": {
     "title": "Book this vehicle",
@@ -339,6 +343,8 @@
       "transmission": "Transmission",
       "fuelType": "Fuel Type",
       "seats": "Seats",
+      "doors": "Number of Doors",
+      "luggage": "Number of Luggage",
       "availability": "Availability",
       "image": "Image",
       "uploadImage": "Upload Image"
@@ -571,7 +577,16 @@
       "payments": "Payments",
       "settings": "Settings",
       "logout": "Logout"
-    },
-    "apiNotice": "Ready for Laravel backend integration"
+    }
+    
+  },
+  "booking_success": {
+    "title": "Booking received!",
+    "description": "Your request is awaiting validation by our team.",
+    "summary": "Summary",
+    "start_date": "Start Date",
+    "end_date": "End Date",
+    "info_message": "We will review your request and confirm vehicle availability within 1 hour by phone or email.",
+    "back_home": "Back to Home"
   }
 }

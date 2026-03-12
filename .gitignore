@@ -15,14 +15,16 @@ backend/storage/framework/views/*.php
 backend/storage/logs/*.log
 backend/storage/debugbar/*.json
 
-# Keep public storage structure but ignore files
+# Storage specific rules
+backend/public/storage
 backend/storage/app/public/*
-!backend/storage/app/public/.gitkeep
+!backend/storage/app/public/.gitignore
 
-# Frontend build
+# Frontend build & environment
 frontend/dist/
-frontend/.env.local
-frontend/.env.*.local
+frontend/.env
+frontend/.env.*
+!frontend/.env.example
 
 # IDE & OS
 .vscode/

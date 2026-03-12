@@ -1,67 +1,87 @@
-# Elite Car Tanger - Système de Gestion de Location
+# 🚗 Elite Car Tanger - Système de Gestion de Location
 
-Elite Car Tanger est une application web moderne conçue pour simplifier la gestion d'une agence de location de voitures. Le système permet de gérer la flotte de véhicules, les réservations clients, la génération automatique de contrats PDF multilingues et le suivi des paiements.
+**Elite Car Tanger** est une application web moderne (Backend Laravel 11 / Frontend React Vite) conçue pour gérer une flotte automobile, les réservations et générer des contrats PDF.
 
-## 🚀 Fonctionnalités Principales
+Le système propose une séparation stricte des rôles pour une gestion sécurisée :
+- **Admin** : Accès complet (statistiques, gestion des utilisateurs, configuration agence).
+- **Staff** : Accès opérationnel (véhicules, clients, contrats).
 
-- **Gestion de la Flotte** : Ajoutez, modifiez et suivez l'état de vos véhicules.
-- **Réservations & Clients** : Système complet de prise de commande.
-- **Contrats PDF Automatisés** : Génération de contrats en Français, Anglais et Arabe avec support complet des caractères arabes (via mPdf).
-- **Gestion des Paiements** : Suivi des montants payés, restants, et génération de reçus professionnels.
-- **Paramètres Personnalisables** : Configuration du logo, des couleurs de l'agence et des termes du contrat.
-- **Tableau de Bord Admin** : Statistiques en temps réel sur l'activité de l'agence.
+---
 
-## 🛠️ Prérequis
+## 🛠️ Installation du Backend (Laravel)
 
-- **PHP** 8.2+
-- **Node.js** 18+
-- **MySQL** ou **MariaDB**
-- **Composer**
-- **NPM** or **Yarn**
+Le dossier `backend` contient l'API et la logique métier.
 
-## 📥 Installation
+1. **Installer les dépendances PHP :**
+   ```bash
+   cd backend
+   composer install
+   ```
 
-### 1. Cloner le projet
-```bash
-git clone https://github.com/votre-utilisateur/elite-car-tanger.git
-cd elite-car-tanger
-```
+2. **Configurer l'environnement :**
+   - Copiez le fichier d'exemple : `cp .env.example .env`
+   - **Important :** Configurez votre base de données dans le `.env`.
+   - **Crucial :** Ajoutez la variable suivante pour autoriser les requêtes du frontend :
+     ```env
+     FRONTEND_URL=http://localhost:8080
+     ```
 
-### 2. Configuration du Backend (Laravel)
-```bash
-cd backend
-composer install
-cp .env.example .env
-# Configurez votre base de données dans le fichier .env
-php artisan key:generate
-php artisan migrate --seed
-php artisan storage:link
-```
+3. **Générer la clé d'application :**
+   ```bash
+   php artisan key:generate
+   ```
 
-### 3. Configuration du Frontend (React + Vite)
-```bash
-cd ../frontend
-npm install
-```
+4. **Migrer et alimenter la base de données :**
+   - Cette commande crée les tables et lance le `UserSeeder` pour générer les comptes par défaut.
+   ```bash
+   php artisan migrate --seed
+   ```
 
-## 🏃 Lancement
+5. **Lien symbolique de stockage (CRUCIAL) :**
+   - Indispensable pour que les images des véhicules s'affichent correctement.
+   ```bash
+   php artisan storage:link
+   ```
 
-### Backend
-```bash
-cd backend
-php artisan serve
-```
-Le serveur sera disponible sur [http://127.0.0.1:8000](http://127.0.0.1:8000).
+6. **Lancer le serveur :**
+   ```bash
+   php artisan serve
+   ```
+   Le serveur tourne par défaut sur : **http://localhost:8000**
 
-### Frontend
-```bash
-cd frontend
-npm run dev
-```
-L'application sera disponible sur [http://localhost:5173](http://localhost:5173).
+---
+
+## 💻 Installation du Frontend (React)
+
+Le dossier `frontend` contient l'interface utilisateur.
+
+1. **Accéder au dossier et installer les dépendances :**
+   ```bash
+   cd frontend
+   npm install
+   ```
+
+2. **Lancer l'application en mode développement :**
+   ```bash
+   npm run dev
+   ```
+   L'application sera disponible sur : **http://localhost:8080**
+
+---
+
+## 🔑 Identifiants de Test (Comptes par défaut)
+
+Voici les identifiants générés par le seed :
+
+| Rôle | Email | Mot de passe |
+| :--- | :--- | :--- |
+| **Administrateur** | `admin@admin.com` | `password` |
+| **Staff** | `staff@elite.com` | `password` |
+
+---
 
 ## 📄 Licence
 Ce projet est sous licence propriétaire. Tous droits réservés à Elite Car Tanger.
 
 ---
-Développé avec ❤️ pour Elite Car Tanger.
+Développé avec ❤️ pour **Elite Car Tanger**.

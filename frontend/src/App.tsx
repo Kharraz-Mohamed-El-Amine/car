@@ -57,27 +57,27 @@ const App = () => (
               </ProtectedRoute>
             } />
             <Route path="/admin/cars" element={
-              <ProtectedRoute requireAdmin>
+              <ProtectedRoute>
                 <AdminCarsPage />
               </ProtectedRoute>
             } />
             <Route path="/admin/reservations" element={
-              <ProtectedRoute requireAdmin>
+              <ProtectedRoute>
                 <AdminReservationsPage />
               </ProtectedRoute>
             } />
             <Route path="/admin/documents" element={
-              <ProtectedRoute requireAdmin>
+              <ProtectedRoute>
                 <AdminDocumentsPage />
               </ProtectedRoute>
             } />
             <Route path="/admin/maintenance" element={
-              <ProtectedRoute requireAdmin>
+              <ProtectedRoute>
                 <AdminMaintenancePage />
               </ProtectedRoute>
             } />
             <Route path="/admin/contracts" element={
-              <ProtectedRoute requireAdmin>
+              <ProtectedRoute>
                 <AdminContractsPage />
               </ProtectedRoute>
             } />

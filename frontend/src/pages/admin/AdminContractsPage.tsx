@@ -1,7 +1,24 @@
 import { useState, useMemo, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import { format } from 'date-fns';
-import { FileText, Eye, Trash2, Printer, ChevronRight, Check, Car, User, Calendar, Languages, FileCheck, Info, Download } from 'lucide-react';
+import {
+  FileText,
+  Eye,
+  Trash2,
+  Printer,
+  Search,
+  Plus,
+  FileCheck,
+  Calendar,
+  User,
+  Car,
+  ChevronRight,
+  Download,
+  Check,
+  AlertTriangle,
+  Languages,
+  Info,
+} from 'lucide-react';
 import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
@@ -57,12 +74,14 @@ const AdminContractsPage = () => {
     deleteContract,
     fetchContracts,
     fetchCars,
+    fetchReservations,
   } = useStore();
 
   useEffect(() => {
     fetchContracts();
     fetchCars();
-  }, [fetchContracts, fetchCars]);
+    fetchReservations();
+  }, [fetchContracts, fetchCars, fetchReservations]);
 
   // Wizard state
   const [wizardOpen, setWizardOpen] = useState(false);
@@ -85,14 +104,18 @@ const AdminContractsPage = () => {
   // Get reservations without contracts
   const reservationsWithoutContract = useMemo(() =>
     reservations.filter(
-      r => !contracts.some(c => c.reservationId === r.id) &&
+      r => !contracts.some(c => String(c.reservationId) === String(r.id)) &&
         // Owner-friendly: allow creating a draft contract even if reservation is still pending.
         (r.status === 'pending' || r.status === 'confirmed' || r.status === 'active')
     ), [reservations, contracts]
   );
 
   // Selected car details
-  const selectedCar = selectedReservation ? cars.find(c => String(c.id) === String(selectedReservation.carId)) : null;
+  const selectedCar = useMemo(() => {
+    if (!selectedReservation) return null;
+    const cid = (selectedReservation as any).car_id || selectedReservation.carId;
+    return cars.find(c => String(c.id) === String(cid));
+  }, [selectedReservation, cars]);
 
   const openWizard = () => {
     setWizardStep(1);
@@ -106,10 +129,22 @@ const AdminContractsPage = () => {
   };
 
   const handleGoToStep2 = () => {
-    if (!selectedReservation) return;
-    setContractStartDate(selectedReservation.pickupDate);
-    setContractEndDate(selectedReservation.returnDate);
-    setContractTotalPrice(String(selectedReservation.totalPrice));
+    console.log("[ContractWizard] handleGoToStep2 - Selected Reservation:", selectedReservation);
+    if (!selectedReservation) {
+      console.warn("[ContractWizard] No reservation selected");
+      return;
+    }
+    
+    // Support both snake_case (Laravel) and camelCase (Types)
+    const pickupDate = (selectedReservation as any).pickup_date || selectedReservation.pickupDate;
+    const returnDate = (selectedReservation as any).return_date || selectedReservation.returnDate;
+    const totalPrice = (selectedReservation as any).total_price || selectedReservation.totalPrice;
+
+    setContractStartDate(pickupDate);
+    setContractEndDate(returnDate);
+    setContractTotalPrice(String(totalPrice));
+    
+    console.log("[ContractWizard] Moving to Step 2 with:", { pickupDate, returnDate, totalPrice, selectedCar });
     setWizardStep(2);
   };
 
@@ -169,6 +204,14 @@ const AdminContractsPage = () => {
     }
   };
 
+  const handleViewExistingContract = (reservationId: string) => {
+    const contract = contracts.find(c => String(c.reservationId) === String(reservationId));
+    if (contract) {
+      setWizardOpen(false);
+      handlePreview(contract.id);
+    }
+  };
+
   const handlePreview = (contractId: string) => {
     setSelectedContract(contractId);
     setIsPreviewOpen(true);
@@ -223,7 +266,7 @@ const AdminContractsPage = () => {
     ? reservations.find(r => r.id === previewContract.reservationId)
     : null;
   const previewCar = previewReservation
-    ? cars.find(c => c.id === previewReservation.carId)
+    ? cars.find(c => String(c.id) === String(previewReservation.carId))
     : null;
 
   const getLanguageLabel = (lang: 'en' | 'fr' | 'ar') => {
@@ -491,15 +534,16 @@ const AdminContractsPage = () => {
 
         {/* Contract Generation Wizard */}
         <Dialog open={wizardOpen} onOpenChange={setWizardOpen}>
-          <DialogContent className="bg-card border-border max-w-2xl">
-            <DialogHeader>
+          <DialogContent className="bg-card border-border max-w-2xl max-h-[90vh] flex flex-col p-0 overflow-hidden">
+            <DialogHeader className="p-6 pb-2">
               <DialogTitle className="text-xl font-heading">
                 {t('admin.contracts.wizardTitle')}
               </DialogTitle>
             </DialogHeader>
 
-            {/* Step Indicators */}
-            <div className="flex items-center gap-2 py-4 border-b border-border">
+            <div className="flex-1 overflow-y-auto p-6 pt-0 flex flex-col">
+              {/* Step Indicators */}
+              <div className="flex items-center gap-2 py-4 border-b border-border sticky top-0 bg-card z-10 mb-4">
               {[1, 2, 3].map((step) => (
                 <div key={step} className="flex items-center gap-2 flex-1">
                   <div className={`
@@ -530,7 +574,8 @@ const AdminContractsPage = () => {
 
                 <div className="space-y-2">
                   {reservationsWithoutContract.map((reservation) => {
-                    const car = cars.find(c => String(c.id) === String(reservation.carId));
+                    const cid = (reservation as any).car_id || reservation.carId;
+                    const car = cars.find(c => String(c.id) === String(cid));
                     const isSelected = selectedReservation?.id === reservation.id;
 
                     return (
@@ -553,7 +598,7 @@ const AdminContractsPage = () => {
                             <div>
                               <p className="font-medium">{reservation.customerName}</p>
                               <p className="text-sm text-muted-foreground">
-                                {car?.name} • {format(new Date(reservation.pickupDate), 'dd/MM')} - {format(new Date(reservation.returnDate), 'dd/MM')}
+                                {car?.name} • {format(new Date((reservation as any).pickup_date || reservation.pickupDate), 'dd/MM')} - {format(new Date((reservation as any).return_date || reservation.returnDate), 'dd/MM')}
                               </p>
                             </div>
                           </div>
@@ -586,6 +631,24 @@ const AdminContractsPage = () => {
                   {t('admin.contracts.step2Desc')}
                 </p>
 
+                {/* Existing contract check */}
+                {selectedReservation && contracts.some(c => String(c.reservationId) === String(selectedReservation.id)) && (
+                  <div className="p-4 mb-4 rounded-xl border border-amber-500/30 bg-amber-500/10 text-amber-500 flex flex-col gap-3">
+                    <div className="flex items-center gap-2">
+                      <AlertTriangle className="h-5 w-5" />
+                      <p className="font-semibold">Un contrat existe déjà pour cette réservation.</p>
+                    </div>
+                    <p className="text-sm">Voulez-vous voir le contrat existant au lieu d'en créer un nouveau ?</p>
+                    <Button 
+                      variant="outline" 
+                      className="border-amber-500 text-amber-500 hover:bg-amber-500/20 self-start"
+                      onClick={() => handleViewExistingContract(selectedReservation.id)}
+                    >
+                      Voir le contrat existant
+                    </Button>
+                  </div>
+                )}
+
                 {!selectedReservation || !selectedCar ? (
                   <div className="p-4 text-center rounded-xl border border-destructive/20 bg-destructive/10 text-destructive">
                     <p className="font-medium">Aucune donnée trouvée.</p>
@@ -617,7 +680,7 @@ const AdminContractsPage = () => {
                           <Calendar className="h-4 w-4 text-muted-foreground" />
                           <span className="text-sm text-muted-foreground">{t('admin.contracts.period')}:</span>
                           <span className="font-medium">
-                            {format(new Date(selectedReservation.pickupDate), 'dd/MM/yyyy')} → {format(new Date(selectedReservation.returnDate), 'dd/MM/yyyy')}
+                            {format(new Date((selectedReservation as any).pickup_date || selectedReservation.pickupDate), 'dd/MM/yyyy')} → {format(new Date((selectedReservation as any).return_date || selectedReservation.returnDate), 'dd/MM/yyyy')}
                           </span>
                         </div>
                       </CardContent>
@@ -658,7 +721,7 @@ const AdminContractsPage = () => {
                           inputMode="numeric"
                           value={contractTotalPrice}
                           onChange={(e) => setContractTotalPrice(e.target.value)}
-                          placeholder={String(selectedReservation.totalPrice)}
+                          placeholder={String((selectedReservation as any).total_price || selectedReservation.totalPrice)}
                           className="bg-dark-700"
                         />
                         {wizardErrors.totalPrice && (
@@ -733,33 +796,33 @@ const AdminContractsPage = () => {
                   </p>
                 </div>
 
-                {/* Summary */}
+                {/* Summary with compact gap */}
                 <Card className="bg-dark-700/50 border-border/50">
-                  <CardContent className="p-4">
-                    <div className="grid grid-cols-2 gap-4 text-sm">
+                  <CardContent className="p-3">
+                    <div className="grid grid-cols-2 gap-x-4 gap-y-2 text-sm">
                       <div>
-                        <span className="text-muted-foreground">{t('admin.contracts.client')}</span>
-                        <p className="font-medium">{selectedReservation.customerName}</p>
+                        <span className="text-xs text-muted-foreground uppercase">{t('admin.contracts.client')}</span>
+                        <p className="font-medium truncate">{selectedReservation.customerName}</p>
                       </div>
                       <div>
-                        <span className="text-muted-foreground">{t('admin.contracts.vehicle')}</span>
-                        <p className="font-medium">{selectedCar.name}</p>
+                        <span className="text-xs text-muted-foreground uppercase">{t('admin.contracts.vehicle')}</span>
+                        <p className="font-medium truncate">{selectedCar.name}</p>
                       </div>
                       <div>
-                        <span className="text-muted-foreground">{t('admin.contracts.language')}</span>
+                        <span className="text-xs text-muted-foreground uppercase">{t('admin.contracts.language')}</span>
                         <p className="font-medium">{getLanguageLabel(selectedLanguage)}</p>
                       </div>
                       <div>
-                        <span className="text-muted-foreground">{t('admin.contracts.period')}</span>
+                        <span className="text-xs text-muted-foreground uppercase">{t('admin.contracts.period')}</span>
                         <p className="font-medium">
-                          {format(new Date(selectedReservation.pickupDate), 'dd/MM')} - {format(new Date(selectedReservation.returnDate), 'dd/MM')}
+                          {format(new Date((selectedReservation as any).pickup_date || selectedReservation.pickupDate), 'dd/MM')} - {format(new Date((selectedReservation as any).return_date || selectedReservation.returnDate), 'dd/MM')}
                         </p>
                       </div>
                     </div>
                   </CardContent>
                 </Card>
 
-                <div className="flex justify-between pt-4">
+                <div className="flex justify-between pt-4 mt-auto">
                   <Button
                     variant="outline"
                     onClick={() => setWizardStep(2)}
@@ -787,6 +850,7 @@ const AdminContractsPage = () => {
                 </div>
               </div>
             )}
+            </div>
           </DialogContent>
         </Dialog>
 

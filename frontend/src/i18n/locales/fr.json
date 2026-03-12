@@ -171,11 +171,15 @@
       "availability": "Disponibilité"
     },
     "specs": {
-      "seats": "Places",
+      "transmission": "Transmission",
+      "fuel": "Carburant",
+      "seats": "Sièges",
       "doors": "Portes",
       "luggage": "Bagages",
-      "ac": "Clim"
-    }
+      "ac": "Clim",
+      "air_conditioning": "Climatisation"
+    },
+    "description_fallback": "Une expérience de conduite exceptionnelle alliant confort et performance."
   },
   "booking": {
     "title": "Réserver ce véhicule",
@@ -339,6 +343,8 @@
       "transmission": "Transmission",
       "fuelType": "Type de Carburant",
       "seats": "Places",
+      "doors": "Nombre de Portes",
+      "luggage": "Nombre de Bagages",
       "availability": "Disponibilité",
       "image": "Image",
       "uploadImage": "Télécharger Image"
@@ -571,7 +577,15 @@
       "payments": "Paiements",
       "settings": "Paramètres",
       "logout": "Déconnexion"
-    },
-    "apiNotice": "Prêt pour l'intégration backend Laravel"
+    }
+  },
+  "booking_success": {
+    "title": "Réservation reçue !",
+    "description": "Votre demande est en attente de validation par notre équipe.",
+    "summary": "Récapitulatif",
+    "start_date": "Date de début",
+    "end_date": "Date de fin",
+    "info_message": "Nous allons examiner votre demande et vous confirmer la disponibilité du véhicule sous 1 heure par téléphone ou email.",
+    "back_home": "Retour à l'accueil"
   }
 }

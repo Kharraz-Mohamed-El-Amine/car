@@ -1,8 +1,8 @@
 import { useParams, useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
+import { useState } from 'react';
 import {
     ArrowLeft,
-    Calendar as CalendarIcon,
     Users,
     Gauge,
     Fuel,
@@ -10,12 +10,11 @@ import {
     Briefcase,
     Check,
     Loader2,
-    ShieldCheck,
-    Zap
+    Zap,
+    ChevronLeft,
+    ChevronRight,
 } from 'lucide-react';
-import { format } from 'date-fns';
 import { Button } from '@/components/ui/button';
-import { Card, CardContent } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import Header from '@/components/layout/Header';
 import FooterSection from '@/components/sections/FooterSection';
@@ -28,6 +27,7 @@ const CarDetailPage = () => {
     const { t } = useTranslation();
     const navigate = useNavigate();
     const { data: car, isLoading } = useCar(id);
+    const [activeIdx, setActiveIdx] = useState(0);
 
     if (isLoading) {
         return (
@@ -46,9 +46,21 @@ const CarDetailPage = () => {
         );
     }
 
-    const imageUrl = car.image?.startsWith('http')
-        ? car.image
-        : `http://127.0.0.1:8000${car.image}`;
+    // Build the full image list: main image first, then any extra images
+    const toAbsolute = (src: string) =>
+        src?.startsWith('http') ? src : `http://127.0.0.1:8000${src}`;
+
+    const allImages: string[] = [
+        ...(car.image ? [toAbsolute(car.image)] : []),
+        ...((car.images ?? []).map(toAbsolute)),
+    ].filter(Boolean);
+
+    if (allImages.length === 0) allImages.push('/placeholder-car.jpg');
+
+    const prevImage = () =>
+        setActiveIdx((prev) => (prev - 1 + allImages.length) % allImages.length);
+    const nextImage = () =>
+        setActiveIdx((prev) => (prev + 1) % allImages.length);
 
     return (
         <div className="min-h-screen bg-dark-900">
@@ -63,42 +75,98 @@ const CarDetailPage = () => {
                         onClick={() => navigate(-1)}
                     >
                         <ArrowLeft className="mr-2 h-4 w-4" />
-                        Retour
+                        {t('common.back')}
                     </Button>
 
                     <div className="grid lg:grid-cols-2 gap-12">
-                        {/* Image Gallery Area */}
-                        <div className="space-y-6">
-                            <div className="aspect-[16/10] rounded-3xl overflow-hidden border border-border/50 shadow-2xl">
+                        {/* ── Left column: Gallery + Feature Tags ── */}
+                        <div className="space-y-4">
+                            {/* Main image with prev/next navigation */}
+                            <div className="relative aspect-[16/10] rounded-3xl overflow-hidden border border-border/50 shadow-2xl group">
                                 <img
-                                    src={imageUrl}
-                                    alt={car.name}
-                                    className="w-full h-full object-cover"
+                                    src={allImages[activeIdx]}
+                                    alt={`${car.name} - photo ${activeIdx + 1}`}
+                                    className="w-full h-full object-cover transition-opacity duration-300"
                                 />
+                                {allImages.length > 1 && (
+                                    <>
+                                        <button
+                                            onClick={prevImage}
+                                            aria-label="Image précédente"
+                                            className="absolute left-3 top-1/2 -translate-y-1/2 bg-black/50 hover:bg-black/75 text-white rounded-full p-2 opacity-0 group-hover:opacity-100 transition-opacity"
+                                        >
+                                            <ChevronLeft className="h-5 w-5" />
+                                        </button>
+                                        <button
+                                            onClick={nextImage}
+                                            aria-label="Image suivante"
+                                            className="absolute right-3 top-1/2 -translate-y-1/2 bg-black/50 hover:bg-black/75 text-white rounded-full p-2 opacity-0 group-hover:opacity-100 transition-opacity"
+                                        >
+                                            <ChevronRight className="h-5 w-5" />
+                                        </button>
+                                        {/* Dot indicators */}
+                                        <div className="absolute bottom-3 left-1/2 -translate-x-1/2 flex gap-1.5">
+                                            {allImages.map((_, i) => (
+                                                <button
+                                                    key={i}
+                                                    onClick={() => setActiveIdx(i)}
+                                                    className={`h-1.5 rounded-full transition-all ${
+                                                        i === activeIdx
+                                                            ? 'w-5 bg-white'
+                                                            : 'w-1.5 bg-white/50'
+                                                    }`}
+                                                />
+                                            ))}
+                                        </div>
+                                    </>
+                                )}
                             </div>
 
-                            {/* Features Tags */}
+                            {/* Thumbnail strip */}
+                            {allImages.length > 1 && (
+                                <div className="flex gap-2 overflow-x-auto scrollbar-hide pb-1">
+                                    {allImages.map((src, i) => (
+                                        <button
+                                            key={i}
+                                            onClick={() => setActiveIdx(i)}
+                                            className={`flex-shrink-0 w-20 h-14 rounded-xl overflow-hidden border-2 transition-all ${
+                                                i === activeIdx
+                                                    ? 'border-primary scale-105'
+                                                    : 'border-transparent opacity-60 hover:opacity-100'
+                                            }`}
+                                        >
+                                            <img
+                                                src={src}
+                                                alt={`miniature ${i + 1}`}
+                                                className="w-full h-full object-cover"
+                                            />
+                                        </button>
+                                    ))}
+                                </div>
+                            )}
+
+                            {/* Feature Tags */}
                             <div className="flex flex-wrap gap-2">
                                 {car.hasAC && (
                                     <Badge variant="outline" className="bg-primary/10 text-primary border-primary/20 py-1.5 px-4 rounded-xl">
-                                        Climatisation
+                                        {t('cars.specs.air_conditioning')}
                                     </Badge>
                                 )}
                                 <Badge variant="outline" className="bg-dark-700 border-border py-1.5 px-4 rounded-xl">
-                                    {car.transmission === 'automatic' ? 'Automatique' : 'Manuelle'}
+                                    {car.transmission === 'automatic' ? t('cars.filters.automatic') : t('cars.filters.manual')}
                                 </Badge>
                                 <Badge variant="outline" className="bg-dark-700 border-border py-1.5 px-4 rounded-xl capitalize">
-                                    {car.fuelType}
+                                    {t(`cars.filters.${car.fuelType}`, car.fuelType)}
                                 </Badge>
                             </div>
                         </div>
 
-                        {/* Info Area */}
+                        {/* ── Right column: Info Area ── */}
                         <div className="space-y-8">
                             <div>
                                 <div className="flex items-center gap-3 mb-4">
                                     <Badge className="bg-emerald-500/10 text-emerald-500 border-emerald-500/20 hover:bg-emerald-500/10">
-                                        Disponible
+                                        {t('common.available')}
                                     </Badge>
                                     <span className="text-muted-foreground">{car.year}</span>
                                 </div>
@@ -106,41 +174,41 @@ const CarDetailPage = () => {
                                     {car.brand} <span className="text-primary">{car.model}</span>
                                 </h1>
                                 <p className="text-xl text-muted-foreground leading-relaxed">
-                                    {car.name} — Une expérience de conduite exceptionnelle alliant confort et performance.
+                                    {car.name} — {t('cars.description_fallback')}
                                 </p>
                             </div>
 
                             {/* Specs Grid */}
                             <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
-                                <div className="bg-dark-800 p-4 rounded-2xl border border-border/50">
+                                <div className="bg-dark-800 p-4 rounded-2xl border border-border/50 flex flex-col items-start">
                                     <Users className="h-5 w-5 text-primary mb-2" />
-                                    <div className="text-sm text-muted-foreground">Sièges</div>
-                                    <div className="font-bold">{car.seats} places</div>
+                                    <div className="text-sm text-muted-foreground">{t('cars.specs.seats')}</div>
+                                    <div className="font-bold">{car.seats}</div>
                                 </div>
-                                <div className="bg-dark-800 p-4 rounded-2xl border border-border/50">
+                                <div className="bg-dark-800 p-4 rounded-2xl border border-border/50 flex flex-col items-start">
                                     <Gauge className="h-5 w-5 text-primary mb-2" />
-                                    <div className="text-sm text-muted-foreground">Transmission</div>
-                                    <div className="font-bold">{car.transmission}</div>
+                                    <div className="text-sm text-muted-foreground">{t('cars.specs.transmission')}</div>
+                                    <div className="font-bold">{car.transmission === 'automatic' ? t('cars.filters.automatic') : t('cars.filters.manual')}</div>
                                 </div>
-                                <div className="bg-dark-800 p-4 rounded-2xl border border-border/50">
+                                <div className="bg-dark-800 p-4 rounded-2xl border border-border/50 flex flex-col items-start">
                                     <Fuel className="h-5 w-5 text-primary mb-2" />
-                                    <div className="text-sm text-muted-foreground">Carburant</div>
-                                    <div className="font-bold capitalize">{car.fuelType}</div>
+                                    <div className="text-sm text-muted-foreground">{t('cars.specs.fuel')}</div>
+                                    <div className="font-bold capitalize">{t(`cars.filters.${car.fuelType}`, car.fuelType)}</div>
                                 </div>
-                                <div className="bg-dark-800 p-4 rounded-2xl border border-border/50">
+                                <div className="bg-dark-800 p-4 rounded-2xl border border-border/50 flex flex-col items-start">
                                     <DoorClosed className="h-5 w-5 text-primary mb-2" />
-                                    <div className="text-sm text-muted-foreground">Portes</div>
-                                    <div className="font-bold">{car.doors} portes</div>
+                                    <div className="text-sm text-muted-foreground">{t('cars.specs.doors')}</div>
+                                    <div className="font-bold">{car.doors}</div>
                                 </div>
-                                <div className="bg-dark-800 p-4 rounded-2xl border border-border/50">
+                                <div className="bg-dark-800 p-4 rounded-2xl border border-border/50 flex flex-col items-start">
                                     <Briefcase className="h-5 w-5 text-primary mb-2" />
-                                    <div className="text-sm text-muted-foreground">Bagages</div>
-                                    <div className="font-bold">{car.luggage} valises</div>
+                                    <div className="text-sm text-muted-foreground">{t('cars.specs.luggage')}</div>
+                                    <div className="font-bold">{car.luggage}</div>
                                 </div>
-                                <div className="bg-dark-800 p-4 rounded-2xl border border-border/50">
+                                <div className="bg-dark-800 p-4 rounded-2xl border border-border/50 flex flex-col items-start">
                                     <Zap className="h-5 w-5 text-primary mb-2" />
-                                    <div className="text-sm text-muted-foreground">Climatisation</div>
-                                    <div className="font-bold">{car.hasAC ? 'Inclus' : 'Non'}</div>
+                                    <div className="text-sm text-muted-foreground">{t('cars.specs.air_conditioning')}</div>
+                                    <div className="font-bold">{car.hasAC ? t('admin.documents.status.valid', 'Oui') : t('common.no', 'Non')}</div>
                                 </div>
                             </div>
 

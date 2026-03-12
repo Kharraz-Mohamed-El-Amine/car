@@ -27,10 +27,11 @@ interface AdminLayoutProps {
 }
 
 const AdminLayout = ({ children }: AdminLayoutProps) => {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
+  const isRtl = i18n.language === 'ar';
   const location = useLocation();
   const navigate = useNavigate();
-  const { logout } = useAuth();
+  const { logout, user } = useAuth();
   const [sidebarOpen, setSidebarOpen] = useState(false);
 
   const handleLogout = async () => {
@@ -38,23 +39,27 @@ const AdminLayout = ({ children }: AdminLayoutProps) => {
     navigate('/admin/login');
   };
 
-  const navItems = [
-    { href: '/admin/dashboard', icon: LayoutDashboard, label: t('admin.nav.dashboard') },
-    { href: '/admin/cars', icon: Car, label: t('admin.nav.cars') },
-    { href: '/admin/reservations', icon: Calendar, label: t('admin.nav.reservations') },
-    { href: '/admin/documents', icon: FileText, label: t('admin.nav.documents') },
-    { href: '/admin/maintenance', icon: Wrench, label: t('admin.nav.maintenance') },
-    { href: '/admin/contracts', icon: FileCheck, label: t('admin.nav.contracts') },
-    { href: '/admin/payments', icon: CreditCard, label: t('admin.nav.payments') },
-    { href: '/admin/settings', icon: Settings, label: t('admin.nav.settings') },
+  const allNavItems = [
+    { href: '/admin/dashboard', icon: LayoutDashboard, label: t('admin.nav.dashboard'), roles: ['admin'] },
+    { href: '/admin/cars', icon: Car, label: t('admin.nav.cars'), roles: ['admin', 'staff'] },
+    { href: '/admin/reservations', icon: Calendar, label: t('admin.nav.reservations'), roles: ['admin', 'staff'] },
+    { href: '/admin/documents', icon: FileText, label: t('admin.nav.documents'), roles: ['admin', 'staff'] },
+    { href: '/admin/maintenance', icon: Wrench, label: t('admin.nav.maintenance'), roles: ['admin', 'staff'] },
+    { href: '/admin/contracts', icon: FileCheck, label: t('admin.nav.contracts'), roles: ['admin', 'staff'] },
+    { href: '/admin/payments', icon: CreditCard, label: t('admin.nav.payments'), roles: ['admin'] },
+    { href: '/admin/settings', icon: Settings, label: t('admin.nav.settings'), roles: ['admin'] },
   ];
+
+  const navItems = allNavItems.filter(item => 
+    !user || item.roles.includes(user.role)
+  );
 
   const isActive = (path: string) => location.pathname === path;
 
   return (
-    <div className="min-h-screen bg-background">
+    <div className="min-h-screen bg-background" dir={isRtl ? "rtl" : "ltr"}>
       {/* Mobile Header */}
-      <header className="lg:hidden fixed top-0 left-0 right-0 z-50 bg-dark-800 border-b border-border h-16 flex items-center justify-between px-4">
+      <header className="lg:hidden fixed top-0 inset-x-0 z-50 bg-dark-800 border-b border-border h-16 flex items-center justify-between px-4">
         <div className="flex items-center gap-3">
           <button
             onClick={() => setSidebarOpen(!sidebarOpen)}
@@ -73,9 +78,10 @@ const AdminLayout = ({ children }: AdminLayoutProps) => {
       {/* Sidebar */}
       <aside
         className={cn(
-          'fixed top-0 left-0 z-40 h-screen w-64 bg-dark-800 border-r border-border transition-transform duration-300',
+          'fixed top-0 z-40 h-screen w-64 bg-dark-800 border-border transition-transform duration-300',
+          isRtl ? 'right-0 border-l' : 'left-0 border-r',
           'lg:translate-x-0',
-          sidebarOpen ? 'translate-x-0' : '-translate-x-full'
+          sidebarOpen ? 'translate-x-0' : (isRtl ? 'translate-x-full' : '-translate-x-full')
         )}
       >
         <div className="flex flex-col h-full">
@@ -114,7 +120,7 @@ const AdminLayout = ({ children }: AdminLayoutProps) => {
               variant="ghost"
               className="w-full justify-start text-muted-foreground hover:text-destructive"
             >
-              <LogOut className="h-5 w-5 mr-3" />
+              <LogOut className={cn("h-5 w-5", isRtl ? "ml-3" : "mr-3")} />
               {t('admin.nav.logout')}
             </Button>
           </div>
@@ -130,7 +136,7 @@ const AdminLayout = ({ children }: AdminLayoutProps) => {
       )}
 
       {/* Main Content */}
-      <main className="lg:ms-64 min-h-screen pt-16 lg:pt-0">
+      <main className={cn('min-h-screen pt-16 lg:pt-0', isRtl ? 'lg:pr-64' : 'lg:pl-64')}>
         {/* Desktop Top Bar */}
         <div className="hidden lg:flex items-center justify-end gap-4 p-4 border-b border-border bg-dark-800/50">
           <NotificationBell />

@@ -7,7 +7,7 @@
         * { margin: 0; padding: 0; box-sizing: border-box; }
         body { font-family: 'DejaVu Sans', sans-serif; color: #2d2d2d; font-size: 13px; line-height: 1.6; }
         @if(($lang ?? 'fr') === 'ar')
-        body { direction: rtl; text-align: right; font-family: 'xbriyaz', 'DejaVu Sans', sans-serif; }
+        body { direction: rtl; text-align: right; font-family: 'Amiri', 'DejaVu Sans', sans-serif; }
         .col-left { float: right; }
         .col-right { float: left; text-align: left; }
         @endif
@@ -83,10 +83,10 @@
                 @endif
             </div>
             <div class="col-right">
-                <div class="receipt-title">Reçu de Paiement</div>
+                <div class="receipt-title">{{ ($lang ?? 'fr') === 'ar' ? $arabic->utf8Glyphs('إيصال دفع') : 'Reçu de Paiement' }}</div>
                 <div class="receipt-meta">
-                    <strong>N°</strong> {{ str_pad($payment->id, 6, '0', STR_PAD_LEFT) }}<br>
-                    <strong>Date :</strong> {{ $payment->created_at->format('d/m/Y') }}
+                    <strong>{{ ($lang ?? 'fr') === 'ar' ? $arabic->utf8Glyphs('رقم') : 'N°' }}</strong> {{ str_pad($payment->id, 6, '0', STR_PAD_LEFT) }}<br>
+                    <strong>{{ ($lang ?? 'fr') === 'ar' ? $arabic->utf8Glyphs('التاريخ :') : 'Date :' }}</strong> {{ $payment->created_at->format('d/m/Y') }}
                 </div>
             </div>
         </div>
@@ -94,23 +94,43 @@
         {{-- CLIENT INFO --}}
         <div class="row clearfix">
             <div class="col-left">
-                <div class="section-label">Détails du Client</div>
-                <div class="info-value">{{ $payment->reservation->customer_name ?? 'N/A' }}</div>
-                <div class="info-sub">{{ $payment->reservation->customer_phone ?? '' }}</div>
+                <div class="section-label">{{ ($lang ?? 'fr') === 'ar' ? $arabic->utf8Glyphs('تفاصيل العميل') : 'Détails du Client' }}</div>
+                <div class="info-value">{{ ($lang ?? 'fr') === 'ar' && isset($payment->reservation->customer_name) ? $arabic->utf8Glyphs($payment->reservation->customer_name) : ($payment->reservation->customer_name ?? 'N/A') }}</div>
+                <div class="info-sub">{{ ($lang ?? 'fr') === 'ar' && isset($payment->reservation->customer_phone) ? $arabic->utf8Glyphs($payment->reservation->customer_phone) : ($payment->reservation->customer_phone ?? '') }}</div>
                 <div class="info-sub">{{ $payment->reservation->customer_email ?? '' }}</div>
             </div>
             <div class="col-right">
-                <div class="section-label">Méthode & Statut</div>
+                <div class="section-label">{{ ($lang ?? 'fr') === 'ar' ? $arabic->utf8Glyphs('طريقة الدفع والحالة') : 'Méthode & Statut' }}</div>
                 <div class="info-sub" style="margin-bottom: 5px;">
-                    Méthode : <strong style="text-transform: capitalize;">{{ $payment->method === 'not_set' ? 'Non défini' : $payment->method }}</strong>
+                    {{ ($lang ?? 'fr') === 'ar' ? $arabic->utf8Glyphs('الطريقة :') : 'Méthode :' }} <strong style="text-transform: capitalize;">
+                        @if(($lang ?? 'fr') === 'ar')
+                            @switch($payment->method)
+                                @case('cash') {{ $arabic->utf8Glyphs('نقداً') }} @break
+                                @case('card') {{ $arabic->utf8Glyphs('بطاقة') }} @break
+                                @case('transfer') {{ $arabic->utf8Glyphs('تحويل') }} @break
+                                @default {{ $arabic->utf8Glyphs('غير محدد') }}
+                            @endswitch
+                        @else
+                            {{ $payment->method === 'not_set' ? 'Non défini' : $payment->method }}
+                        @endif
+                    </strong>
                 </div>
                 <span class="badge badge-{{ $payment->status }}">
-                    @switch($payment->status)
-                        @case('paid') Payé @break
-                        @case('partial') Partiel @break
-                        @case('refunded') Remboursé @break
-                        @default En attente
-                    @endswitch
+                    @if(($lang ?? 'fr') === 'ar')
+                        @switch($payment->status)
+                            @case('paid') {{ $arabic->utf8Glyphs('مدفوع') }} @break
+                            @case('partial') {{ $arabic->utf8Glyphs('جزئي') }} @break
+                            @case('refunded') {{ $arabic->utf8Glyphs('مسترد') }} @break
+                            @default {{ $arabic->utf8Glyphs('قيد الانتظار') }}
+                        @endswitch
+                    @else
+                        @switch($payment->status)
+                            @case('paid') Payé @break
+                            @case('partial') Partiel @break
+                            @case('refunded') Remboursé @break
+                            @default En attente
+                        @endswitch
+                    @endif
                 </span>
             </div>
         </div>
@@ -119,20 +139,20 @@
         <table class="detail-table">
             <thead>
                 <tr>
-                    <th>Désignation</th>
-                    <th>Véhicule</th>
-                    <th>Période</th>
-                    <th>Montant</th>
+                    <th>{{ ($lang ?? 'fr') === 'ar' ? $arabic->utf8Glyphs('البيان') : 'Désignation' }}</th>
+                    <th>{{ ($lang ?? 'fr') === 'ar' ? $arabic->utf8Glyphs('السيارة') : 'Véhicule' }}</th>
+                    <th>{{ ($lang ?? 'fr') === 'ar' ? $arabic->utf8Glyphs('الفترة') : 'Période' }}</th>
+                    <th>{{ ($lang ?? 'fr') === 'ar' ? $arabic->utf8Glyphs('المبلغ') : 'Montant' }}</th>
                 </tr>
             </thead>
             <tbody>
                 <tr>
-                    <td>Location de véhicule</td>
-                    <td>{{ $payment->reservation->car->brand ?? '' }} {{ $payment->reservation->car->model ?? '' }}</td>
+                    <td>{{ ($lang ?? 'fr') === 'ar' ? $arabic->utf8Glyphs('إيجار سيارة') : 'Location de véhicule' }}</td>
+                    <td>{{ ($lang ?? 'fr') === 'ar' ? $arabic->utf8Glyphs(($payment->reservation->car->brand ?? '') . ' ' . ($payment->reservation->car->model ?? '')) : ($payment->reservation->car->brand ?? '') . ' ' . ($payment->reservation->car->model ?? '') }}</td>
                     <td>
                         @if($payment->reservation->pickup_date && $payment->reservation->return_date)
-                            Du {{ \Carbon\Carbon::parse($payment->reservation->pickup_date)->format('d/m/Y') }}
-                            au {{ \Carbon\Carbon::parse($payment->reservation->return_date)->format('d/m/Y') }}
+                            {{ ($lang ?? 'fr') === 'ar' ? $arabic->utf8Glyphs('من') : 'Du' }} {{ \Carbon\Carbon::parse($payment->reservation->pickup_date)->format('d/m/Y') }}
+                            {{ ($lang ?? 'fr') === 'ar' ? $arabic->utf8Glyphs('إلى') : 'au' }} {{ \Carbon\Carbon::parse($payment->reservation->return_date)->format('d/m/Y') }}
                         @else
                             N/A
                         @endif
@@ -146,21 +166,21 @@
         <div class="clearfix">
             <div class="totals">
                 <div class="totals-row clearfix">
-                    <span class="totals-label">Montant Total</span>
+                    <span class="totals-label">{{ ($lang ?? 'fr') === 'ar' ? $arabic->utf8Glyphs('المبلغ الإجمالي') : 'Montant Total' }}</span>
                     <span class="totals-value">{{ number_format($payment->amount, 2, ',', ' ') }} MAD</span>
                 </div>
                 @if($payment->status === 'partial')
                 <div class="totals-row clearfix">
-                    <span class="totals-label">Montant Versé</span>
+                    <span class="totals-label">{{ ($lang ?? 'fr') === 'ar' ? $arabic->utf8Glyphs('المبلغ المدفوع') : 'Montant Versé' }}</span>
                     <span class="totals-value">{{ number_format($payment->amount_paid, 2, ',', ' ') }} MAD</span>
                 </div>
                 <div class="totals-row clearfix">
-                    <span class="totals-label">Reste à Payer</span>
+                    <span class="totals-label">{{ ($lang ?? 'fr') === 'ar' ? $arabic->utf8Glyphs('المتبقي') : 'Reste à Payer' }}</span>
                     <span class="totals-value" style="color: #c0392b;">{{ number_format($payment->amount - $payment->amount_paid, 2, ',', ' ') }} MAD</span>
                 </div>
                 @endif
                 <div class="totals-row clearfix">
-                    <span class="totals-label">Montant Payé</span>
+                    <span class="totals-label">{{ ($lang ?? 'fr') === 'ar' ? $arabic->utf8Glyphs('المبلغ المدفوع') : 'Montant Payé' }}</span>
                     <span class="totals-value">{{ $payment->status === 'partial' ? number_format($payment->amount_paid, 2, ',', ' ') : number_format($payment->amount, 2, ',', ' ') }} MAD</span>
                 </div>
             </div>
@@ -168,8 +188,8 @@
 
         {{-- FOOTER --}}
         <div class="footer" style="clear: both;">
-            <p class="footer-thanks">Merci de votre confiance.</p>
-            <p class="footer-sub">ELITE CAR TANGER — Location de Véhicules — Tanger, Maroc</p>
+            <p class="footer-thanks">{{ ($lang ?? 'fr') === 'ar' ? $arabic->utf8Glyphs('شكراً لثقتكم.') : 'Merci de votre confiance.' }}</p>
+            <p class="footer-sub">{{ ($lang ?? 'fr') === 'ar' ? $arabic->utf8Glyphs('ELITE CAR TANGER — تأجير السيارات — طنجة، المغرب') : 'ELITE CAR TANGER — Location de Véhicules — Tanger, Maroc' }}</p>
         </div>
     </div>
 </body>

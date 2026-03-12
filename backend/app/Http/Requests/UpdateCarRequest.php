@@ -40,9 +40,11 @@ class UpdateCarRequest extends FormRequest
             'features'      => ['sometimes', 'nullable', 'string'],
 
             // ── Images ──────────────────────────────────────────
-            'image'         => ['sometimes', 'nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:5120'],
-            'images'        => ['sometimes', 'nullable', 'array'],
-            'images.*'      => ['image', 'mimes:jpg,jpeg,png,webp', 'max:5120'],
+            'image'            => ['sometimes', 'nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:5120'],
+            'images'           => ['sometimes', 'nullable', 'array'],
+            'images.*'         => ['image', 'mimes:jpg,jpeg,png,webp', 'max:5120'],
+            'deleted_images'   => ['sometimes', 'nullable', 'array'],
+            'deleted_images.*' => ['string'],
         ];
     }
 }

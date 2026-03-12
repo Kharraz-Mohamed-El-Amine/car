@@ -15,12 +15,18 @@
         @if($language === 'ar')
         body {
             direction: rtl;
+            font-family: 'Amiri', 'DejaVu Sans', sans-serif;
             text-align: right;
-            font-family: 'xbriyaz', 'DejaVu Sans', sans-serif;
         }
-        .header-content { text-align: left; }
-        .logo { left: auto; right: 0; }
-        .info-grid .label { text-align: right; }
+        .rtl {
+            direction: rtl;
+            text-align: right;
+            font-family: 'Amiri', 'DejaVu Sans', sans-serif;
+        }
+        .rtl .header-content { text-align: left; }
+        .rtl .logo { left: auto; right: 0; }
+        .rtl .info-grid .label { text-align: right; }
+        .rtl .info-grid .value { text-align: left; }
         @endif
         .header {
             position: relative;
@@ -136,7 +142,8 @@
     </style>
 </head>
 <body>
-    <div class="header">
+    <div class="{{ $language === 'ar' ? 'rtl' : '' }}">
+        <div class="header">
         @if($logoBase64)
             <img src="{{ $logoBase64 }}" class="logo" alt="Logo">
         @else
@@ -144,14 +151,14 @@
         @endif
         <div class="header-content">
             <h1>
-                @if($language === 'ar') عقد إيجار سيارة
+                @if($language === 'ar') {{ $arabic->utf8Glyphs('عقد إيجار سيارة') }}
                 @elseif($language === 'fr') Contrat de Location de Véhicule
                 @else Vehicle Rental Contract
                 @endif
             </h1>
             <div class="contract-number">{{ $contract->contract_number }}</div>
             <div class="date">
-                @if($language === 'ar') تاريخ الإنشاء:
+                @if($language === 'ar') {{ $arabic->utf8Glyphs('تاريخ الإنشاء:') }}
                 @elseif($language === 'fr') Date de création :
                 @else Created on:
                 @endif
@@ -165,7 +172,7 @@
     {{-- ─── Client Info ─── --}}
     <div class="section">
         <div class="section-title">
-            @if($language === 'ar') معلومات العميل
+            @if($language === 'ar') {{ $arabic->utf8Glyphs('معلومات العميل') }}
             @elseif($language === 'fr') Informations du Client
             @else Client Information
             @endif
@@ -173,16 +180,16 @@
         <table class="info-grid">
             <tr>
                 <td class="label">
-                    @if($language === 'ar') الاسم الكامل
+                    @if($language === 'ar') {{ $arabic->utf8Glyphs('الاسم الكامل') }}
                     @elseif($language === 'fr') Nom Complet
                     @else Full Name
                     @endif
                 </td>
-                <td class="value">{{ $reservation->customer_name }}</td>
+                <td class="value">{{ $language === 'ar' ? $arabic->utf8Glyphs($reservation->customer_name) : $reservation->customer_name }}</td>
             </tr>
             <tr>
                 <td class="label">
-                    @if($language === 'ar') البريد الإلكتروني
+                    @if($language === 'ar') {{ $arabic->utf8Glyphs('البريد الإلكتروني') }}
                     @elseif($language === 'fr') Email
                     @else Email
                     @endif
@@ -191,12 +198,12 @@
             </tr>
             <tr>
                 <td class="label">
-                    @if($language === 'ar') الهاتف
+                    @if($language === 'ar') {{ $arabic->utf8Glyphs('الهاتف') }}
                     @elseif($language === 'fr') Téléphone
                     @else Phone
                     @endif
                 </td>
-                <td class="value">{{ $reservation->customer_phone }}</td>
+                <td class="value">{{ $language === 'ar' ? $arabic->utf8Glyphs($reservation->customer_phone) : $reservation->customer_phone }}</td>
             </tr>
         </table>
     </div>
@@ -204,7 +211,7 @@
     {{-- ─── Vehicle Info ─── --}}
     <div class="section">
         <div class="section-title">
-            @if($language === 'ar') معلومات السيارة
+            @if($language === 'ar') {{ $arabic->utf8Glyphs('معلومات السيارة') }}
             @elseif($language === 'fr') Informations du Véhicule
             @else Vehicle Information
             @endif
@@ -212,16 +219,16 @@
         <table class="info-grid">
             <tr>
                 <td class="label">
-                    @if($language === 'ar') السيارة
+                    @if($language === 'ar') {{ $arabic->utf8Glyphs('السيارة') }}
                     @elseif($language === 'fr') Véhicule
                     @else Vehicle
                     @endif
                 </td>
-                <td class="value">{{ $car->brand }} {{ $car->model }} ({{ $car->year }})</td>
+                <td class="value">{{ $language === 'ar' ? $arabic->utf8Glyphs($car->brand . ' ' . $car->model . ' (' . $car->year . ')') : $car->brand . ' ' . $car->model . ' (' . $car->year . ')' }}</td>
             </tr>
             <tr>
                 <td class="label">
-                    @if($language === 'ar') لوحة الترخيص
+                    @if($language === 'ar') {{ $arabic->utf8Glyphs('لوحة الترخيص') }}
                     @elseif($language === 'fr') Immatriculation
                     @else License Plate
                     @endif
@@ -230,7 +237,7 @@
             </tr>
             <tr>
                 <td class="label">
-                    @if($language === 'ar') ناقل الحركة
+                    @if($language === 'ar') {{ $arabic->utf8Glyphs('ناقل الحركة') }}
                     @elseif($language === 'fr') Transmission
                     @else Transmission
                     @endif
@@ -239,7 +246,7 @@
             </tr>
             <tr>
                 <td class="label">
-                    @if($language === 'ar') الوقود
+                    @if($language === 'ar') {{ $arabic->utf8Glyphs('الوقود') }}
                     @elseif($language === 'fr') Carburant
                     @else Fuel
                     @endif
@@ -252,7 +259,7 @@
     {{-- ─── Rental Period ─── --}}
     <div class="section">
         <div class="section-title">
-            @if($language === 'ar') فترة الإيجار
+            @if($language === 'ar') {{ $arabic->utf8Glyphs('فترة الإيجار') }}
             @elseif($language === 'fr') Période de Location
             @else Rental Period
             @endif
@@ -260,7 +267,7 @@
         <table class="info-grid">
             <tr>
                 <td class="label">
-                    @if($language === 'ar') من
+                    @if($language === 'ar') {{ $arabic->utf8Glyphs('من') }}
                     @elseif($language === 'fr') Du
                     @else From
                     @endif
@@ -269,7 +276,7 @@
             </tr>
             <tr>
                 <td class="label">
-                    @if($language === 'ar') إلى
+                    @if($language === 'ar') {{ $arabic->utf8Glyphs('إلى') }}
                     @elseif($language === 'fr') Au
                     @else To
                     @endif
@@ -280,7 +287,7 @@
 
         <div class="highlight-box" style="text-align: center;">
             <div class="total-label">
-                @if($language === 'ar') المبلغ الإجمالي
+                @if($language === 'ar') {{ $arabic->utf8Glyphs('المبلغ الإجمالي') }}
                 @elseif($language === 'fr') Montant Total
                 @else Total Amount
                 @endif
@@ -293,45 +300,53 @@
     @if($contract->notes)
     <div class="section">
         <div class="section-title">
-            @if($language === 'ar') ملاحظات
+            @if($language === 'ar') {{ $arabic->utf8Glyphs('ملاحظات') }}
             @elseif($language === 'fr') Notes
             @else Notes
             @endif
         </div>
-        <div class="notes">{{ $contract->notes }}</div>
+        <div class="notes">{{ $language === 'ar' ? $arabic->utf8Glyphs($contract->notes) : $contract->notes }}</div>
     </div>
     @endif
 
     {{-- ─── Terms ─── --}}
     <div class="section">
         <div class="section-title">
-            @if($language === 'ar') الشروط والأحكام
+            @if($language === 'ar') {{ $arabic->utf8Glyphs('الشروط والأحكام') }}
             @elseif($language === 'fr') Conditions Générales
             @else Terms & Conditions
             @endif
         </div>
         <div class="terms">
             @if($contract->terms)
-                {!! nl2br(e($contract->terms)) !!}
+                {{-- If terms are provided from DB, we still pass them to utf8Glyphs if Arabic --}}
+                {!! nl2br(e($language === 'ar' ? $arabic->utf8Glyphs($contract->terms) : $contract->terms)) !!}
             @else
+                {{-- Default terms using OL to keep numbers latin and aligned outside --}}
                 @if($language === 'ar')
-                    1. يلتزم المستأجر بإعادة السيارة في الحالة التي استلمها بها.<br>
-                    2. أي أضرار تلحق بالسيارة خلال فترة الإيجار تقع على عاتق المستأجر.<br>
-                    3. يجب إعادة السيارة في الموعد المحدد. أي تأخير سيتم احتساب رسوم إضافية عليه.<br>
-                    4. يمنع منعاً باتاً التدخين داخل السيارة.<br>
-                    5. السيارة مؤمنة ضد الحوادث حسب شروط التأمين المرفقة.
+                    <ol style="margin: 0; padding-right: 0; list-style-position: inside; direction: rtl; text-align: right;">
+                        <li style="margin-bottom: 4px;">{{ $arabic->utf8Glyphs('يلتزم المستأجر بإعادة السيارة في الحالة التي استلمها بها.') }}</li>
+                        <li style="margin-bottom: 4px;">{{ $arabic->utf8Glyphs('أي أضرار تلحق بالسيارة خلال فترة الإيجار تقع على عاتق المستأجر.') }}</li>
+                        <li style="margin-bottom: 4px;">{{ $arabic->utf8Glyphs('يجب إعادة السيارة في الموعد المحدد. أي تأخير سيتم احتساب رسوم إضافية عليه.') }}</li>
+                        <li style="margin-bottom: 4px;">{{ $arabic->utf8Glyphs('يمنع منعاً باتاً التدخين داخل السيارة.') }}</li>
+                        <li>{{ $arabic->utf8Glyphs('السيارة مؤمنة ضد الحوادث حسب شروط التأمين المرفقة.') }}</li>
+                    </ol>
                 @elseif($language === 'fr')
-                    1. Le locataire s'engage à restituer le véhicule dans l'état dans lequel il l'a reçu.<br>
-                    2. Tout dommage causé au véhicule pendant la période de location est à la charge du locataire.<br>
-                    3. Le véhicule doit être restitué à la date convenue. Tout retard entraînera des frais supplémentaires.<br>
-                    4. Il est strictement interdit de fumer dans le véhicule.<br>
-                    5. Le véhicule est assuré contre les accidents selon les conditions d'assurance jointes.
+                    <ol style="margin: 0; padding-left: 0; list-style-position: inside;">
+                        <li style="margin-bottom: 4px;">Le locataire s'engage à restituer le véhicule dans l'état dans lequel il l'a reçu.</li>
+                        <li style="margin-bottom: 4px;">Tout dommage causé au véhicule pendant la période de location est à la charge du locataire.</li>
+                        <li style="margin-bottom: 4px;">Le véhicule doit être restitué à la date convenue. Tout retard entraînera des frais supplémentaires.</li>
+                        <li style="margin-bottom: 4px;">Il est strictement interdit de fumer dans le véhicule.</li>
+                        <li>Le véhicule est assuré contre les accidents selon les conditions d'assurance jointes.</li>
+                    </ol>
                 @else
-                    1. The renter agrees to return the vehicle in the condition it was received.<br>
-                    2. Any damage to the vehicle during the rental period is the responsibility of the renter.<br>
-                    3. The vehicle must be returned on the agreed date. Any delay will incur additional charges.<br>
-                    4. Smoking inside the vehicle is strictly prohibited.<br>
-                    5. The vehicle is insured against accidents per the attached insurance terms.
+                    <ol style="margin: 0; padding-left: 0; list-style-position: inside;">
+                        <li style="margin-bottom: 4px;">The renter agrees to return the vehicle in the condition it was received.</li>
+                        <li style="margin-bottom: 4px;">Any damage to the vehicle during the rental period is the responsibility of the renter.</li>
+                        <li style="margin-bottom: 4px;">The vehicle must be returned on the agreed date. Any delay will incur additional charges.</li>
+                        <li style="margin-bottom: 4px;">Smoking inside the vehicle is strictly prohibited.</li>
+                        <li>The vehicle is insured against accidents per the attached insurance terms.</li>
+                    </ol>
                 @endif
             @endif
         </div>
@@ -342,7 +357,7 @@
         <div class="signature-box">
             <div class="signature-line"></div>
             <div>
-                @if($language === 'ar') توقيع المؤجر
+                @if($language === 'ar') {{ $arabic->utf8Glyphs('توقيع المؤجر') }}
                 @elseif($language === 'fr') Signature du Loueur
                 @else Lessor Signature
                 @endif
@@ -351,7 +366,7 @@
         <div class="signature-box" style="float: right;">
             <div class="signature-line"></div>
             <div>
-                @if($language === 'ar') توقيع المستأجر
+                @if($language === 'ar') {{ $arabic->utf8Glyphs('توقيع المستأجر') }}
                 @elseif($language === 'fr') Signature du Locataire
                 @else Renter Signature
                 @endif
@@ -362,11 +377,12 @@
     {{-- ─── Footer ─── --}}
     <div class="footer">
         {{ $contract->contract_number }} •
-        @if($language === 'ar') تم إنشاؤه بواسطة RentaCarPro
+        @if($language === 'ar') {{ $arabic->utf8Glyphs('تم إنشاؤه بواسطة RentaCarPro') }}
         @elseif($language === 'fr') Généré par RentaCarPro
         @else Generated by RentaCarPro
         @endif
         • {{ now()->format('d/m/Y H:i') }}
+    </div>
     </div>
 </body>
 </html>

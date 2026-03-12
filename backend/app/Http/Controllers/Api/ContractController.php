@@ -143,6 +143,8 @@ class ContractController extends Controller
             }
         }
 
+        $arabic = new \ArPHP\I18N\Arabic();
+        
         // Build data for the Blade view
         $data = [
             'contract'    => $contract,
@@ -151,6 +153,7 @@ class ContractController extends Controller
             'language'    => $contract->language,
             'logoBase64'  => $logoBase64,
             'carBase64'   => $carBase64,
+            'arabic'      => $arabic,
         ];
 
         // Choose the right Blade view based on language
@@ -159,31 +162,15 @@ class ContractController extends Controller
         // Render the Blade view to HTML
         $html = view($viewName, $data)->render();
 
-        if ($contract->language === 'ar') {
-            // Use mpdf for Arabic — proper text shaping and RTL support
-            $mpdf = new \Mpdf\Mpdf([
-                'mode'              => 'utf-8',
-                'format'            => 'A4',
-                'default_font'      => 'xbriyaz',
-                'default_font_size' => 11,
-                'autoArabic'        => true,
-                'autoLangToFont'    => true,
-                'tempDir'           => storage_path('app/temp'),
+        // Use DomPDF for all languages
+        $pdf = Pdf::loadHTML($html)
+            ->setPaper('a4', 'portrait')
+            ->setOptions([
+                'isRemoteEnabled' => true,
+                'isHtml5ParserEnabled' => true,
+                'defaultFont' => 'DejaVu Sans',
             ]);
-            $mpdf->SetDirectionality('rtl');
-            $mpdf->WriteHTML($html);
-            $pdfContent = $mpdf->Output('', \Mpdf\Output\Destination::STRING_RETURN);
-        } else {
-            // Use DomPDF for French/English
-            $pdf = Pdf::loadHTML($html)
-                ->setPaper('a4', 'portrait')
-                ->setOptions([
-                    'isRemoteEnabled' => true,
-                    'isHtml5ParserEnabled' => true,
-                    'defaultFont' => 'DejaVu Sans',
-                ]);
-            $pdfContent = $pdf->output();
-        }
+        $pdfContent = $pdf->output();
 
         // Store the PDF
         $filename = "contracts/{$contract->contract_number}.pdf";

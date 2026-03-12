@@ -22,14 +22,20 @@ const AdminLoginPage = () => {
   const [isLoading, setIsLoading] = useState(false);
   const [isSignUp, setIsSignUp] = useState(false);
 
-  const from = (location.state as { from?: { pathname: string } })?.from?.pathname || '/admin/dashboard';
-
-  // Redirect if already logged in as admin - Correctly in useEffect
-  useEffect(() => {
-    if (user && isAdmin && !authLoading) {
-      navigate(from, { replace: true });
+  // Target path after login
+  const getRedirectPath = (u: any) => {
+    if (location.state?.from?.pathname) {
+      return location.state.from.pathname;
     }
-  }, [user, isAdmin, authLoading, navigate, from]);
+    return u?.role === 'admin' ? '/admin/dashboard' : '/admin/reservations';
+  };
+
+  // Redirect if already logged in - Correctly in useEffect
+  useEffect(() => {
+    if (user && !authLoading) {
+      navigate(getRedirectPath(user), { replace: true });
+    }
+  }, [user, authLoading, navigate, location.state]);
 
   // Don't render the login form while session is being restored
   if (authLoading) {
@@ -42,7 +48,7 @@ const AdminLoginPage = () => {
 
   // If already logged in, the useEffect will handle it, but for extra safety return null here 
   // ONLY if we are sure navigation is triggered or in progress
-  if (user && isAdmin) {
+  if (user) {
     return null;
   }
 
